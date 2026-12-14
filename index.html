@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المرجع الشامل لمادة: أساسيات صيانة الحاسب (1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #0d9488;
+    --accent-light: #f0fdfa;
+    --warn: #d97706;
+    --warn-light: #fffbeb;
+    --simp-bg: #fefce8;
+    --simp-border: #facc15;
+    --simp-accent: #854d0e;
+    --quiz-bg: #f5f3ff;
+    --quiz-border: #c4b5fd;
+    --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a33;
+    --accent: #2dd4bf;
+    --accent-light: #134e4a33;
+    --warn: #fbbf24;
+    --warn-light: #78350f33;
+    --simp-bg: #42200633;
+    --simp-border: #ca8a04;
+    --simp-accent: #fde047;
+    --quiz-bg: #2e106533;
+    --quiz-border: #7c3aed;
+    --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.95;
+    font-size: 16.5px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .ltr { direction: ltr; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--primary); font-weight: 600; }
+  
+  /* Header - Non-sticky for spacious reading */
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+    color: #fff;
+    padding: 3.5rem 1.5rem 2.75rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 900; }
+  header.hero p { margin: 0 auto 1.5rem; max-width: 780px; color: #cbd5e1; font-size: 1.05rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+
+  /* Controls Bar (Flows naturally, no overlap!) */
+  .controls-wrapper {
+    max-width: 1140px;
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem;
+  }
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.15rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .top-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .search-input {
+    flex: 1 1 260px;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+  .action-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .score-pill {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.45rem 0.9rem;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  /* Main Container */
+  main.container {
+    max-width: 1140px;
+    margin: 2rem auto 5rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  /* Chapter Card */
+  section.chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .chapter-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .chapter-title { margin: 0; font-size: 1.55rem; font-weight: 900; color: var(--primary); }
+  .progress-check { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; cursor: pointer; background: var(--surface-alt); padding: 0.45rem 0.9rem; border-radius: 10px; }
+  .progress-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+  /* Sub-blocks inside chapter */
+  .block { margin-bottom: 2rem; padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); }
+  .block h3 { margin-top: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+  .block-theory { border-right: 5px solid var(--primary); }
+  .block-theory h3 { color: var(--primary); }
+  .block-practical { border-right: 5px solid var(--accent); background: var(--accent-light); }
+  .block-practical h3 { color: var(--accent); }
+  .block-notes { border-right: 5px solid var(--warn); background: var(--warn-light); }
+  .block-notes h3 { color: var(--warn); }
+  .block-simplified {
+    border: 2px solid var(--simp-border);
+    background: var(--simp-bg);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .block-simplified h3 { color: var(--simp-accent); font-size: 1.32rem; }
+  .highlight-flash {
+    animation: flashGlow 2.2s ease;
+  }
+  @keyframes flashGlow {
+    0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85); transform: scale(1.01); }
+    40% { box-shadow: 0 0 0 14px rgba(250, 204, 21, 0.25); }
+    100% { box-shadow: none; transform: scale(1); }
+  }
+
+  /* Jump to Simplified Button */
+  .jump-simp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    padding: 0.5rem 1.05rem;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+    transition: all 0.25s ease;
+  }
+  .jump-simp:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(217, 119, 6, 0.38); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.94rem; }
+  th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+  th { background: var(--primary); color: #fff; font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: var(--surface-alt); }
+
+  /* SVG Diagrams */
+  .diagram-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin: 1.25rem 0;
+    text-align: center;
+  }
+  .diagram-box svg { max-width: 100%; height: auto; }
+  .diagram-caption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.6rem; font-weight: 700; }
+
+  /* Quiz Section */
+  .block-quiz { background: var(--quiz-bg); border: 1.5px solid var(--quiz-border); }
+  .quiz-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; margin-bottom: 1rem; }
+  .quiz-q { font-weight: 800; margin: 0 0 0.75rem; font-size: 1.02rem; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem; }
+  .quiz-opt {
+    padding: 0.6rem 0.9rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 600;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 800; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-exp { margin-top: 0.65rem; font-size: 0.9rem; padding: 0.6rem 0.85rem; border-radius: 8px; background: var(--primary-light); display: none; font-weight: 600; }
+
+  /* Interactive Lab */
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .lab-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+  .wire-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+  .wire-btn { padding: 0.45rem 0.8rem; border-radius: 8px; border: 1px solid #94a3b8; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+  /* Floating Bottom Controls & Drawer */
+  .fab-group {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    gap: 0.6rem;
+    z-index: 900;
+  }
+  .fab {
+    padding: 0.75rem 1.15rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35);
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+  .fab:hover { transform: translateY(-3px); }
+  .drawer {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    justify-content: flex-start;
+    z-index: 1000;
+  }
+  .drawer.open { display: flex; }
+  .drawer-panel {
+    width: min(360px, 88vw);
+    background: var(--surface);
+    height: 100%;
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.25);
+  }
+  .drawer-links { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1rem; }
+  .drawer-links a {
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .drawer-links a:hover { background: var(--primary); color: #fff; }
+
+  @media print {
+    .controls-wrapper, .fab-group, .jump-simp, .drawer { display: none !important; }
+    section.chapter { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-badges">
+    <span class="badge">المرجع الأكاديمي والعملي الشامل</span>
+    <span class="badge">الكتاب + 12 محاضرة + 10 سكاشن</span>
+    <span class="badge">شرح بالعامية من تحت الصفر + بنك أسئلة</span>
+  </div>
+  <h1>أساسيات صيانة الحاسب الآلي (1)</h1>
+  <p>دليل المذاكرة المتكامل والشامل للدفعة: يجمع المادة العلمية الكاملة، التطبيقات العملية والقياسات، المخططات الرسومية، الشرح المبسط بالعامية المصرية، وبنك أسئلة الامتحان التفاعلي.</p>
+</header>
+
+<div class="controls-wrapper">
+  <div class="controls-bar">
+    <div class="top-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن أي مصطلح، عطل، أو مكون (مثل: BIOS, Northbridge, Bad Sector, DDR4, VGA)...">
+      <span class="score-pill" id="scoreDisplay">درجة الاختبار: 0 / 35</span>
+      <div class="action-btns">
+        <button class="btn" onclick="toggleTheme()">🌓 المظهر</button>
+        <button class="btn" onclick="window.print()">🖨️ طباعة / PDF</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <button class="btn active" onclick="filterBlocks('all', this)">عرض الكل</button>
+      <button class="btn" onclick="filterBlocks('block-theory', this)">📘 الجانب النظري فقط</button>
+      <button class="btn" onclick="filterBlocks('block-practical', this)">🛠️ الجانب العملي (السكاشن)</button>
+      <button class="btn" onclick="filterBlocks('block-notes', this)">⚠️ ملاحظات وتنبيهات</button>
+      <button class="btn" onclick="filterBlocks('block-simplified', this)">💡 الشرح المبسط (من الصفر)</button>
+      <button class="btn" onclick="filterBlocks('block-quiz', this)">📝 بنك الأسئلة</button>
+    </div>
+  </div>
+</div>
+
+<main class="container" id="mainContent">
+
+  <!-- ==================== الفصل الأول ==================== -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل الأول: صيانة الحاسب (ماهيتها، أنواعها، إجراءاتها، وأدواتها)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch1"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرات 1 و 2)</h3>
+      <h4>1. تعريف صيانة الحاسب <span class="ltr">Computer Maintenance</span></h4>
+      <ul>
+        <li><strong>التعريف اللغوي:</strong> في <em>المعجم الرائد</em>: صيانة (1) مصدر صان، (2) حفظ ووقاية. وفي <em>المعجم الغني</em>: صِيَانَةٌ [ص و ن] مصدر صَانَ، يُقال صِيَانَةُ الكُتُبِ «حِفْظُهَا وَوِقَايَتُهَا»، وصِيَانَةُ آلَاتِ الْمَعْمَلِ.</li>
+        <li><strong>التعريف الاصطلاحي (<span class="ltr">Federal Standard 1037C</span>):</strong> تُصنّف ضمن مصطلحات الاتصالات (<span class="ltr">Glossary of Telecommunication Terms</span>)، وهي «أي نشاط مثل الاختبار (<span class="ltr">Test</span>)، القياس (<span class="ltr">Measurements</span>)، الاستبدال (<span class="ltr">Replacement</span>)، الضبط (<span class="ltr">Adjustment</span>)، والإصلاحات (<span class="ltr">Repairs</span>)، التي يُقصد منها استعادة – إرجاع – أو إبقاء وحدة وظيفية (<span class="ltr">Functional Unit</span>) في وضعية محددة تتيح لها أداء الوظائف المطلوبة منها».</li>
+        <li><strong>تعريف الاتحاد الأوروبي لمجتمع الصيانة القومي (<span class="ltr">EFNMS</span>):</strong> «كل الإجراءات التي تُبقي أي مكون أو تعود به إلى الحالة التي تجعله يؤدي الوظائف المطلوبة منه، وتضم خليطاً من الأعمال التقنية الفنية، والإدارة المنظمة، وأعمال الإشراف».</li>
+        <li><strong>الفرق بين الصيانة والإصلاح (تعريف كامل رحومة):</strong> <strong>الصيانة (<span class="ltr">Maintenance</span>)</strong> هي «حماية الجهاز من حدوث أعطال أو مشاكل بحيث يكون دائماً في حالة جيدة من العمل والاستخدام». أما <strong>الإصلاح (<span class="ltr">Repair</span>)</strong> فهو «الإجراء الذي يهدف إلى معالجة الأعطال والمشاكل التي أصيب بها الجهاز فعلياً وذلك بهدف إعادته إلى حالته الأصلية من العمل والتي أُنتج طبقاً لها».</li>
+        <li><strong>تعريف الصيانة في المقرر (والرؤية الشاملة من السكشن 1):</strong> الصيانة ليست مجرد استبدال للقطع التالفة، بل هي منظومة تشمل: (الإصلاح والترميم، الاستبدال والتبديل، الإزالة والتنظيف، والمعالجة والوقاية). وتُعرّف في المقرر بأنها توظيف المهارات والخبرات المكتسبة من دراسة مكونات الحاسب وكيفية عملها وصيانتها في تجنب المشكلات المتوقعة باتباع الإجراءات العلمية المقننة في إعداد نظام الحاسب (<span class="ltr">Computer System</span>) ماديّاً وبرمجيّاً (تركيب القطع، ضبط <span class="ltr">BIOS</span>، فهم بدء التشغيل <span class="ltr">Start Up</span>، تقسيم وتهيئة القرص الصلب، وتثبيت النظم والمشغلات).</li>
+      </ul>
+
+      <h4>2. أنواع الصيانة الأربعة</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>نوع الصيانة</th><th>التعريف والهدف</th><th>متى وكيف تتم</th><th>أمثلة وتفاصيل إضافية</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. الصيانة الوقائية</strong><br><span class="ltr">Preventive Maintenance</span></td><td>العناية والخدمة التي يقدمها متخصصون للحفاظ على المعدات وتوفير بيئة عمل ملائمة، ومنع الأخطاء من الظهور قبل حدوثها أو تطورها لخلل كبير.</td><td>بصفة دورية وفق خطة وجدول زمني محدد مسبقاً (يومية، أسبوعية، شهرية).</td><td>الفحص الظاهري الدوري، الاختبارات والقياسات، الضبط، التنظيف، التشحيم والتزييت، وتغيير الأجزاء البسيطة.</td></tr>
+            <tr><td><strong>2. الصيانة التنبؤية</strong><br><span class="ltr">Predictive Maintenance (PdM)</span></td><td>التقنيات التي تساعد في تحديد حالة المعدات والتجهيزات أثناء الخدمة للتنبؤ بالوقت الذي يجب فيه القيام بعملية الصيانة.</td><td>لا تتم مهام الصيانة إلا عند وجود داعٍ ومؤشر لذلك أثناء التشغيل.</td><td><strong>أكثر توفيراً للتكلفة</strong> من الصيانة الوقائية لأنها لا تُنفذ إلا عند الحاجة الفعلية.</td></tr>
+            <tr><td><strong>3. الصيانة التصحيحية (العلاجية / المخططة)</strong><br><span class="ltr">Corrective Maintenance</span></td><td>عمليات إصلاح الآلات التي أصابها عطل بالفعل (تكون القطعة متآكلة ولكنها ما زالت تعمل بشكل بسيط وتحتاج معالجة).</td><td>حسب خطة زمنية موضوعة يحددها مصنّعو الآلة أو الفنيون ذوو الخبرة.</td><td>إصلاح جزء متآكل أو متشقق باللحام لإعادة استعماله، وإجراء الضبط والمعايرة للأجزاء.</td></tr>
+            <tr><td><strong>4. الصيانة الطارئة (الإسعافية)</strong></td><td>مجموعة العمليات التي تتم لإصلاح الآلات نتيجة حدوث تلف أو عطل مفاجئ أدى إلى توقف الآلة عن العمل تماماً.</td><td>تتم فورياً عند التوقف المفاجئ.</td><td>سببها غالباً عدم اتباع تعليمات المصنع وعدم تطبيق الصيانة الوقائية الصحيحة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>مميزات الصيانة الوقائية:</strong> (1) تضع الآلة دائماً في حالة استعداد تام للعمل وتزيد الدخل لانتظام العمل. (2) تحد من إجراءات وتكلفة الصيانة العلاجية والإصلاح. (3) تقلل ساعات العمل الإضافية الناتجة عن التعطل. (4) تخفض مخزون قطع الغيار وتحقق موازنة الموارد.</li>
+        <li><strong>عيوب الصيانة الوقائية:</strong> (1) التدخل في آلة سليمة قد يولد خطأً ما. (2) استبدال قطع قد يسبب أخطاءً أساسية. (3) قد تتطلب إيقاف الآلة عن العمل. (4) زيادة استهلاك قطع الغيار.</li>
+      </ul>
+
+      <h4>3. أساليب وتقنيات تنظيم الصيانة</h4>
+      <ul>
+        <li><strong>أساليب التنظيم:</strong> (1) <strong>التنظيم المركزي:</strong> إدارة صيانة واحدة بالمؤسسة مسؤولة عن صيانة جميع المباني والمعدات والآلات بكل الأقسام (وهو <strong>الأفضل</strong> لأن فريق القسم الواحد لا يستطيع الإلمام بكل أخطاء الإنتاج وإمكاناته محدودة مقارنة بالإدارة المركزية). (2) <strong>التنظيم اللامركزي:</strong> يملك كل قسم فريق صيانة خاصاً به كجزء من عمله (أسهل في التطبيق لكنه أقل كفاءة وإمكانات).</li>
+        <li><strong>تقنيات التنظيم:</strong> (1) <strong>الطريقة البدائية اليدوية:</strong> متابعة الصيانة عبر المشرفين والملاحظين. (2) <strong>معالجة البيانات إلكترونياً:</strong> تُستخدم عند ظهور مشكلات في الطريقة اليدوية، وتعتمد على غرف ولوحات قيادة وتحكم لمراقبة خطوط الإنتاج بالكامل وتفرض سيطرة قوية على الصيانة.</li>
+      </ul>
+
+      <h4>4. مهارات التعامل مع العميل</h4>
+      <ol>
+        <li><strong>الحصول على أجوبة مناسبة:</strong> تجنب الأسئلة التي تتضمن اتهاماً (لأنها تولد أساليب دفاعية وإجابات خاطئة أو إنكاراً)، اطرح أسئلة غير مباشرة مبدئياً لتخفيف التوتر ثم انتقل تدريجياً للموضوع الأساسي، ولا تصحح مفاهيم ومصطلحات العميل وتكلم بلغة بسيطة دون تعالٍ.</li>
+        <li><strong>الالتزام الأخلاقي:</strong> التحلي بالأمانة واحترام الخصوصية وكتمان بيانات العميل الشخصية أو الخاصة بالعمل وعدم استخدامها إلا في صيانة جهازه فقط.</li>
+        <li><strong>إبداء الاحترام للعميل:</strong> التزام الآداب العامة والانتباه لما يقوله، إشعاره بالمشاركة وتقدير ضيقه، استخدام نبرة هادئة بلا لوم، منع التشتت بعوامل خارجية، وعدم التقليل من شأن المشكلة مهما كانت بسيطة أو تضخيمها.</li>
+        <li><strong>التأكد والجزم فيما يخص المشكلة:</strong> الحصول على معلومات مؤكدة، وإيصال سبب المشكلة للعميل (حتى لو كانت بسبب خطأ منه دون اتهام) وتبسيط الشرح الفني بما يناسب خلفيته العلمية ليتقبل النصيحة ويتجنب تكرار الخطأ.</li>
+      </ol>
+      <a href="#simp-ch1" class="jump-simp" onclick="jumpToSimp('simp-ch1')">افهم الفصل الأول بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (الخطوات المنهجية + الأدوات + السكشن 1)</h3>
+      <h4>1. الخطوات المنهجية لاكتشاف وحل مشكلات الحاسب (<span class="ltr">Troubleshooting</span>)</h4>
+      <p><strong>متطلبات ما قبل البدء:</strong> (1) المرونة والفهم والخلفية العلمية لمواجهة الظروف غير التقليدية. (2) توافر الأدوات وقطع الغيار البديلة (<span class="ltr">Field Replaceable Units - FRU</span>). (3) عمل <strong>نسخ احتياطي (<span class="ltr">Backup</span>)</strong> لملفات العميل الهامة (الوثائق <span class="ltr">Documents</span>، البريد الإلكتروني، مفضلة المتصفح، أصول البرامج) عبر برامج النسخ الاحتياطي أو النسخ العادي. (4) تجنب الأحكام المسبقة حتى لو كنت تعرف الحل.</p>
+      <ol>
+        <li><strong>مرحلة تحديد المشكلة وتحليلها (الإجابة عن: ما السبب؟):</strong>
+          <ul>
+            <li><strong>جمع المعلومات:</strong> طبيعة المشكلة، أعراضها، وقت حدوثها، الظروف المصاحبة، ومدى تأثيرها بدقة.</li>
+            <li><strong>وضع الاحتمالات:</strong> بناءً على المعلومات، مع عدم الاستهانة بالاحتمالات البسيطة لأنها سبب معظم المشكلات.</li>
+            <li><strong>تقسيم المشكلة:</strong> إلى أجزاء صغيرة يسهل فحصها منفردة لنتائج أسرع وأكثر موثوقية.</li>
+          </ul>
+        </li>
+        <li><strong>مرحلة الفحص والتحقق من الاحتمالات:</strong>
+          <ul>
+            <li>تحديد إجراءات الحل لكل احتمال، والبدء بالتحقق من <strong>الاحتمالات الأبسط أولاً</strong>.</li>
+            <li><strong>أداء إجراء واحد فقط في كل مرة:</strong> لتحديد سبب المشكلة بدقة عند حلها، وتجنب تداخل النتائج أو تفاقم الوضع.</li>
+            <li><strong>استبعاد ما تم اختباره</strong> وحصره في مفكرة لتنظيم العمل (مفيد لو استكمل الفحص شخص آخر أو في وقت لاحق).</li>
+            <li>استبدال الأجزاء التي يُعتقد أنها تالفة بأخرى سليمة.</li>
+            <li><strong>تدوين كل إجراء ونتائجه في سجل:</strong> مثل طباعة تقرير وجود قطاع تالف (<span class="ltr">Bad Sector</span>) بالقرص الصلب لتقديمه للشركة المصنعة في الضمان أو الاستعانة بخبير.</li>
+          </ul>
+        </li>
+        <li><strong>مرحلة معالجة النتائج (حل المشكلة):</strong>
+          <ul>
+            <li><strong>تقييم نتائج الفحص:</strong> اختبار الجهاز للتأكد ليس فقط من عمله، بل من أدائه لجميع مهامه المعتادة ومهام العميل.</li>
+            <li><strong>طلب المساعدة:</strong> عند العجز بجهد مقبول، يُستعان بذوي الخبرة أو مواقع الشركات المنتجة مع إرفاق سجل الفحص.</li>
+            <li><strong>تدوين وتوثيق الإجراءات والحلول في نموذج ورقي:</strong> للرجوع إليه عند تكرار المشكلة أو اتخاذ قرار بشأن مصير الجهاز إذا تكرر العطل رغم كل الحلول.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h4>2. أهم أدوات ومستلزمات الصيانة وقوانين الأمان (الكتاب + السكشن 1)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الأداة / المستلزم</th><th>الوظيفة والاستخدام العملي</th></tr></thead>
+          <tbody>
+            <tr><td><strong>دليل المستخدم (<span class="ltr">User Manual</span>)</strong></td><td>مرجع المعلومات الفنية وطريقة الفك والتركيب الآمنة للوحة والمكونات.</td></tr>
+            <tr><td><strong>مفك فيليبس (<span class="ltr">Phillips</span>)</strong></td><td>حد مدبب على شكل <code>+</code> للمسامير ذات الشقين المتقاطعين بزاوية قائمة، وهو <strong>الأكثر استخداماً</strong> في الكمبيوتر.</td></tr>
+            <tr><td><strong>مفك فلات (<span class="ltr">Flathead</span>)</strong></td><td>للمسامير ذات الشق المستقيم الواحد.</td></tr>
+            <tr><td><strong>مفك توركس (<span class="ltr">Torx</span>) ومفك سداسي (<span class="ltr">Hex</span>)</strong></td><td><span class="ltr">Torx</span> ذو رأس بتجويف سداسي للبراغي الدقيقة (تستخدمه شركات مثل كومباك)، و<span class="ltr">Hex</span> للمسامير المسطحة السداسية.</td></tr>
+            <tr><td><strong>ملقاط صغير (<span class="ltr">Tweezers / Gift</span>) وصينية براغي</strong></td><td>الملقاط لالتقاط الدبابيس والمسامير الصغيرة، وصينية البراغي لحفظ وتنظيم المسامير أثناء العمل.</td></tr>
+            <tr><td><strong>عدسة مكبرة، مصباح قوي، ومرآة عاكسة</strong></td><td>لقراءة البيانات الدقيقة على الدوائر الإلكترونية ورؤية الأجزاء الداخلية الضيقة.</td></tr>
+            <tr><td><strong>أداة إخراج الشرائح (<span class="ltr">PLCC</span>)</strong></td><td><span class="ltr">Plastic Leadless Chip Carrier</span> لاستخراج شرائح <span class="ltr">BIOS</span> والمعالجات القديمة دون ثني أطرافها.</td></tr>
+            <tr><td><strong>سوار مضاد للكهرباء الاستاتيكية (<span class="ltr">ESD</span>)</strong></td><td>رباط مطاطي يُلبس ملاصقاً لمعصم اليد ويوصل بطرف أرضي (<span class="ltr">Ground</span>) أو جسم معدني غير مطلي لتفريغ الشحنات الساكنة من الجسم واللوحة الأم في المرة الأولى حتى لا تتلف الشرائح.</td></tr>
+            <tr><td><strong>جهاز الأفوميتر (<span class="ltr">Digital Multimeter</span>)</strong></td><td>يعمل كـ <span class="ltr">Voltmeter</span> (فرق الجهد بالفولت V)، <span class="ltr">Ammeter</span> (شدة التيار بالأمبير A)، و<span class="ltr">Ohmmeter</span> (المقاومة بالأوم &Omega;) لفحص الدوائر ومزود الطاقة (<span class="ltr">Power Supply</span>).</td></tr>
+            <tr><td><strong>أدوات اللحام والتبريد</strong></td><td><strong>مكواة اللحام والقصدير</strong> لتثبيت المكونات، <strong><span class="ltr">Hot Air Station</span></strong> لفك وتركيب المكونات السطحية (<span class="ltr">SMD</span>)، و<strong>معجون حراري</strong> (يُغيّر كل <strong>6 شهور</strong>).</td></tr>
+            <tr><td><strong>أدوات التنظيف</strong></td><td><strong>فرشاة ناعمة</strong> للأتربة، <strong>جهاز شفط أتربة</strong> بقوة معتدلة (مع تجنب أجهزة طرد الأتربة/البلاور)، <strong>عبوة هواء مضغوط</strong> للشقوق الضيقة، <strong>منظف معتمد</strong> (أو بديله: خليط <strong>الخل الأبيض والماء المقطر بنسبة 1:1</strong> في بخاخ، أو <strong>كحول أحمر</strong> لتنظيف الموصلات الذهبية)، و<strong>قماشة قطنية ناعمة أو حرير غير وبرية</strong> لتنظيف الشاشة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>قوانين واحتياطات الأمان في المعمل (السكشن):</strong> العمل على <strong>سطح مستوٍ خشبي</strong> (عازل للكهرباء) مع إضاءة جيدة، <strong>منع وجود أي مشروبات</strong> بجانب مكان العمل تماماً، وارتداء سوار <span class="ltr">ESD</span> ملاصقاً للجلد.</p>
+      <a href="#simp-ch1" class="jump-simp" onclick="jumpToSimp('simp-ch1')">افهم الجانب العملي بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>سؤال متكرر في المحاضرة والكتاب:</strong> لماذا نستخدم جهاز شفط أتربة بقوة معتدلة و<strong>نتجنب أجهزة طرد الأتربة (البلاور)</strong>؟ <em>الإجابة:</em> لأن أجهزة طرد الأتربة تدفع الغبار بقوة إلى داخل الشقوق الضيقة والمراوح والموصلات، كما قد تتسبب قوة دفع الهواء في تلف أو خلع المكونات الدقيقة على اللوحة أو توليد شحنات استاتيكية.</li>
+        <li><strong>تريكات السكاشن:</strong> المعجون الحراري يتغير كل <strong>6 شهور</strong> — القماشة لازم تكون <strong>حرير أو قطنية غير وبرية</strong> عشان متسيبش وبر — الصيانة <strong>التنبؤية</strong> أوفر في التكلفة من <strong>الوقائية</strong> — التنظيم <strong>المركزي</strong> أفضل من <strong>اللامركزي</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch1">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>يعني إيه صيانة أصلاً؟</strong> بص يا سيدي، الصيانة مش إنك تفك حتة بايظة وتركب غيرها وخلاص! الصيانة دي منظومة كاملة: بتنظف، بتظبط، بترمم، وبتحمي الجهاز قبل ما يبوظ. الفرق بين <strong>الصيانة</strong> و<strong>الإصلاح</strong>: الصيانة زي إنك تغير زيت العربية في ميعاده عشان متعطلش، أما الإصلاح فهو إن العربية عطلت منك على الطريق فبتصلحها عشان ترجع تمشي تاني.</p>
+      <p><strong>أنواع الصيانة الأربعة في كلمتين:</strong><br>
+      1️⃣ <strong>الوقائية:</strong> جدول ثابت (كل أسبوع أو شهر) بتنظف وتطمن على الجهاز وهو سليم أصلاً عشان ميبوظش. ميزتها إن الشغل مبيقفش وبتوفر فلوس التصليح، وعيبها إنك ممكن وإنت بتفك حاجة سليمة تبوظها بإيدك أو تستهلك قطع غيار كتير.<br>
+      2️⃣ <strong>التنبؤية:</strong> أذكى وأوفر من الوقائية! بتراقب الجهاز وهو شغال، وأول ما يظهر مؤشر إن في حاجة قربت تتعب بتدخل تصينها فوراً (يعني مبتصرفش فلوس غير وقت اللزوم).<br>
+      3️⃣ <strong>التصحيحية (العلاجية):</strong> الجهاز فيه عطل بسيط أو حتة متآكلة بس لسه شغال، فبتعمل خطة زمنية وتعالجه (زي لحام جزء متشقق).<br>
+      4️⃣ <strong>الطارئة (الإسعافية):</strong> الجهاز وقف فجأة "مات" ومحتاج إنعاش فوري، وده بيحصل غالباً عشان طنشت الصيانة الوقائية.</p>
+      <p><strong>إزاي تتعامل مع العميل وجهازه؟</strong> العميل بيجيلك متوتر وخايف على شغله، أوعى تقوله "إنت اللي بوظته!" عشان هينكر ويخبي عليك الحقيقة. اسأله بهدوء وبشكل غير مباشر، واحفظ أسراره وملفاته. وقبل ما تمد إيدك في الجهاز: <strong>اعمل Backup (نسخة احتياطية)</strong> لملفاته، البس <strong>الأسورة الاستاتيكية (ESD)</strong> على جلدك مباشرة عشان كهرباء جسمك متتحرقش بيها البوردة، اشتغل على <strong>ترابيزة خشب</strong> وبعيد عن أي كوباية شاي أو مية، وجرب <strong>احتمال واحد بس في كل مرة</strong> عشان لو الجهاز اشتغل تعرف بالظبط إيه اللي كان بايظ!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل الأول</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. نوع الصيانة الذي يعتمد على مراقبة حالة المعدات أثناء الخدمة للتدخل فقط عند وجود مؤشر للحاجة ويوفر التكلفة بدرجة أكبر من الصيانة الوقائية هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الصيانة الطارئة تتم بعد التوقف المفاجئ الكامل.')">الصيانة الطارئة</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! الصيانة التنبؤية (PdM) تتنبأ بموعد الصيانة ولا تتم إلا عند وجود داعٍ لذلك فتكون أوفر.')">الصيانة التنبؤية (Predictive Maintenance)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الصيانة التصحيحية تعالج أعطالاً قائمة وفق خطة زمنية.')">الصيانة التصحيحية</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. لتنظيف الموصلات النحاسية/الذهبية لبطاقات الذاكرة والتوسعة في حالة عدم توافر المنظف المعتمد، يُستخدم بديل مكوّن من:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الماء العادي يسبب الصدأ وتلف الدوائر.')">الماء والصابون</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! خليط الخل الأبيض والماء المقطر بنسبة متساوية 1:1 أو الكحول الأحمر.')">الخل الأبيض والماء المقطر بنسبة 1:1 أو الكحول الأحمر</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الزيوت تجذب الأتربة وتعيق التوصيل الكهربي.')">زيت تشحيم خفيف</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. لماذا يُشترط تنفيذ إجراء فحص واحد فقط في كل مرة أثناء تشخيص أعطال الحاسب؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! حتى نتمكن من تحديد سبب المشكلة بدقة عند حلها وتجنب تداخل الأسباب أو تفاقم المشكلة.')">لتحديد سبب المشكلة بالضبط عند حلها ومنع تفاقم الوضع</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الهدف هو الدقة التشخيصية وليس توفير الأدوات.')">لتوفير استخدام المفكات</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'النسخ الاحتياطي يتم قبل الفحص.')">لإتمام عملية النسخ الاحتياطي</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. أداة استخراج الشرائح المدمجة مثل شريحة BIOS القديمة دون إتلاف أطرافها تُسمى:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Torx هو مفك مسامير سداسية التجويف.')">Torx</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'إجابة صحيحة! أداة PLCC (Plastic Leadless Chip Carrier).')">PLCC</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'FRU تعني قطع الغيار القابلة للاستبدال الميداني.')">FRU</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. حسب ما ورد في السكاشن العملية، يُنصح بتغيير المعجون الحراري الموضوع أعلى المعالج كل:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'سنتان مدة طويلة جداً قد يجف فيها المعجون.')">سنتين</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح 100%! كل 6 شهور للحفاظ على كفاءة نقل الحرارة.')">6 شهور</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'أسبوع مدة قصيرة جداً وغير عملية.')">أسبوع</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل الثاني ==================== -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل الثاني: المكونات المادية واللوحة الرئيسية (<span class="ltr">Hardware & Main Board</span>)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch2"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرات 3 و 4 و 5)</h3>
+      <h4>1. أقسام المكونات المادية (<span class="ltr">Hardware</span>)</h4>
+      <p>الحاسب جهاز إلكتروني يستقبل البيانات (<span class="ltr">Data</span>) ويعالجها ويخزنها ويُظهرها في صورة معلومات (<span class="ltr">Information</span>)، ويتكون من مكونات مادية (<span class="ltr">Hardware</span>: كل ما يُلمس باليد ويُرى بالعين) وبرمجيات (<span class="ltr">Software</span>: تُدرك بآثارها). وتُقسم المكونات المادية إلى:</p>
+      <ul>
+        <li><strong>وحدات الإدخال (<span class="ltr">Input Units</span>):</strong> <strong>لوحة المفاتيح <span class="ltr">Keyboard</span></strong> (وحدة الإدخال الأساسية التي لا غنى عنها؛ قديماً <span class="ltr">DIN</span> وحديثاً <span class="ltr">PS/2, USB</span>)، <strong>الفأرة <span class="ltr">Mouse</span></strong> (غير أساسية لعمل الحاسب عموماً لكنها ضرورية في الواجهات الرسومية <span class="ltr">GUI</span>؛ قديماً <span class="ltr">Serial</span> وحديثاً <span class="ltr">PS/2, USB</span>)، <strong>الماسح الضوئي <span class="ltr">Scanner</span></strong> (قديماً <span class="ltr">Parallel</span> وحديثاً <span class="ltr">SCSI, USB</span>)، <strong>عصا الألعاب <span class="ltr">Joystick</span></strong> (<span class="ltr">Game Port</span> ثم <span class="ltr">USB</span>)، <strong>الكاميرا الرقمية</strong> (<span class="ltr">Video/AV IN, USB</span>)، و<strong>الميكروفون</strong> (منفذ <span class="ltr">MIC</span>).</li>
+        <li><strong>وحدة النظام (<span class="ltr">System Unit</span>):</strong> تضم <strong>الأجهزة الأساسية التي لا يعمل الحاسب بدونها</strong> وهي: (1) اللوحة الرئيسية (<span class="ltr">Main Board</span>)، (2) المعالج (<span class="ltr">CPU</span>)، (3) الذاكرة (<span class="ltr">RAM</span>)، (4) بطاقة الإظهار/العرض (<span class="ltr">VGA Card</span>)، (5) مزود الطاقة (<span class="ltr">Power Supply</span> الذي يحول التيار المتردد <span class="ltr">AC</span> إلى مستمر <span class="ltr">DC</span>). وتُوضع داخل حاوية النظام (<span class="ltr">System Case</span> وتُسمى في اللابتوب <span class="ltr">Housing</span>).</li>
+        <li><strong>وحدات الإخراج (<span class="ltr">Output Units</span>):</strong> <strong>الشاشة <span class="ltr">Monitor</span></strong> (وحدة الإخراج الأساسية ولا يمكن استخدام الحاسب بدونها)، <strong>السماعات <span class="ltr">Speakers</span></strong>، و<strong>الطابعة <span class="ltr">Printer</span></strong> (قديماً <span class="ltr">Parallel</span> وحديثاً <span class="ltr">USB</span>).</li>
+      </ul>
+
+      <h4>2. مكونات اللوحة الرئيسية (<span class="ltr">Main / Mother Board</span>)</h4>
+      <p>هي اللوحة الإلكترونية المطبوعة الرئيسية المصنوعة من مادة عازلة (طبقات زجاجية مرنة كما ورد بالسكشن) وتحمل شرائح متصلة بخطوط نقل مطبوعة تُسمى النواقل (<span class="ltr">Buses</span>):</p>
+      <ol>
+        <li><strong>قاعدة توصيل المعالج (<span class="ltr">CPU Socket / Slot</span>):</strong> مكان تركيب المعالج. اللوحة التي تحمل أكثر من معالج تُسمى <span class="ltr">Multiprocessor Motherboard</span>.</li>
+        <li><strong>طقم الشرائح الرئيسية (<span class="ltr">Main Chipset</span>):</strong> من أشهر مصنعيها <span class="ltr">Intel, AMD, VIA, SIS, NVidia</span>، وتنقسم تقليدياً إلى:
+          <ul>
+            <li><strong>شريحة الجسر الشمالي (<span class="ltr">Northbridge</span>):</strong> تقع أسفل المعالج مباشرة، وتُنسق بين <strong>المعالج</strong> من ناحية، و<strong>الذاكرة <span class="ltr">RAM</span> وفتحة كارت الشاشة <span class="ltr">AGP/PCIe</span> والجسر الجنوبي</strong> من ناحية أخرى. تُعد أهم شريحة وتحدد مواصفات اللوحة، وبسبب سرعتها العالية يُثبّت عليها <strong>مبرد معدني (<span class="ltr">Heatsink</span>)</strong>.</li>
+            <li><strong>شريحة الجسر الجنوبي (<span class="ltr">Southbridge / ICH</span>):</strong> تقع أسفل اللوحة خلف فتحات التوسعة، ولا تتصل بالمعالج مباشرة بل عبر الجسر الشمالي، وتتحكم في المكونات الأبطأ (القرص الصلب، منافذ <span class="ltr">I/O</span>، الصوت والشبكة المدمجين، و<span class="ltr">BIOS</span>) ولا تحتاج تبريداً في العادة.</li>
+            <li><strong>التحديث المعماري (2009):</strong> نقلت <span class="ltr">Intel</span> متحكم الذاكرة وكارت الشاشة إلى داخل المعالج نفسه، ودمجت الجسرين في شريحة واحدة أطلقت عليها <strong><span class="ltr">Platform Controller Hub (PCH)</span></strong>.</li>
+          </ul>
+        </li>
+        <li><strong>فتحات التوسعة (<span class="ltr">Expansion Slots</span>):</strong> لتركيب بطاقات التوسعة (<span class="ltr">PCI, AGP, PCIe</span>).</li>
+        <li><strong>رقاقة <span class="ltr">BIOS</span>:</strong> شريحة ذاكرة <span class="ltr">ROM</span> تحتوي على تعليمات المستوى المنخفض (<span class="ltr">Low-Level Routines</span>) وبرنامج الفحص الذاتي <span class="ltr">POST</span> وتحميل نظام التشغيل.</li>
+        <li><strong>بطارية <span class="ltr">CMOS</span>:</strong> بطارية (مثل <span class="ltr">CR2032 3V</span>) تمد ذاكرة <span class="ltr">CMOS</span> بالتيار أثناء إغلاق الجهاز لحفظ الوقت والتاريخ وكلمات المرور وإعدادات الهارد.</li>
+        <li><strong>موصلات التخزين:</strong> قديماً <span class="ltr">IDE1, IDE2</span> (40 سن)، ثم <span class="ltr">SATA</span>، وحديثاً <span class="ltr">M.2</span> لأقراص <span class="ltr">NVMe SSD</span>.</li>
+        <li><strong>فتحات تثبيت الذاكرة (<span class="ltr">RAM Slots / Banks</span>):</strong> 2 أو 4 فتحات تُسمى <span class="ltr">DIMM</span> أو <span class="ltr">DDR</span>.</li>
+        <li><strong>موصل التيار الكهربي (<span class="ltr">Power Connector</span>):</strong> لتوصيل الكهرباء من <span class="ltr">Power Supply</span> إلى اللوحة (20 أو 24 سن <span class="ltr">ATX</span> + موصل 4 أو 8 سن للمعالج).</li>
+        <li><strong>منافذ الطرفيات الخلفية (<span class="ltr">Back Panel I/O Ports</span>):</strong> <span class="ltr">PS/2</span> (بنفسجي للكيبورد وأخضر للماوس)، <span class="ltr">Serial (DB-9)</span>، <span class="ltr">Parallel / LPT (DB-25)</span>، <span class="ltr">VGA (DB-15)</span>، <span class="ltr">DVI</span>، <span class="ltr">HDMI</span>، <span class="ltr">USB 1.0/2.0/3.0</span> (يدعم حتى 127 جهازاً)، <span class="ltr">FireWire (IEEE 1394)</span> (يدعم 63 جهازاً)، <span class="ltr">Ethernet (RJ-45)</span>، <span class="ltr">Modem (RJ-11)</span>، ومنافذ الصوت الملونة.</li>
+      </ol>
+
+      <h4>3. النواقل (<span class="ltr">Buses</span>) وعوامل سرعتها</h4>
+      <ul>
+        <li><strong>أقسام الناقل وظيفياً (نموذج فون نيومان):</strong> <strong>ناقل البيانات (<span class="ltr">Data Bus</span>)</strong> لنقل البيانات، <strong>ناقل العنونة (<span class="ltr">Address Bus</span>)</strong> لتحديد عنوان الخلية بالذاكرة (ويحدد أقصى سعة RAM يدعمها المعالج؛ فمثلاً عرض 32 خط يعنون $2^{32} = 4\text{ GB}$)، و<strong>ناقل التحكم (<span class="ltr">Control Bus</span>)</strong> لتحديد نوع العملية (قراءة أم كتابة).</li>
+        <li><strong>التصنيف الهيكلي:</strong> <strong>الناقل الداخلي (<span class="ltr">Internal / System / Local Bus</span>)</strong> ويربط المعالج بالذاكرة، و<strong>الناقل الخارجي (<span class="ltr">External / Expansion / I/O Bus</span>)</strong> ويربط الطرفيات عبر جسر (<span class="ltr">Bridge</span>). وفي معمارية <strong><span class="ltr">DIB</span></strong> (منذ <span class="ltr">Pentium II</span>) قُسّم ناقل النظام إلى: <strong>ناقل الجانب الأمامي (<span class="ltr">FSB</span>)</strong> بين المعالج والرام، و<strong>ناقل الجانب الخلفي (<span class="ltr">BSB</span>)</strong> فائق السرعة بين المعالج وذاكرة <span class="ltr">L2 Cache</span>.</li>
+        <li><strong>عوامل كمية البيانات المنقولة:</strong> (1) <strong>التردد (<span class="ltr">Frequency</span>):</strong> عدد النبضات في الثانية (<span class="ltr">Hz, MHz, GHz</span>) وتولّده شريحة مزودة ببلورة كريستالية على اللوحة. (2) <strong>عرض الناقل (<span class="ltr">Bus Width</span>):</strong> عدد البتات المرسلة في النبضة الواحدة (<span class="ltr">16, 32, 64 Bit</span>).</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="130" height="70" rx="10" fill="#1d4ed8"/>
+          <text x="85" y="52" fill="#fff" font-family="Cairo" font-weight="bold" font-size="15" text-anchor="middle">المعالج CPU</text>
+          <text x="85" y="74" fill="#bfdbfe" font-family="JetBrains Mono" font-size="11" text-anchor="middle">ALU / CU</text>
+          
+          <rect x="250" y="15" width="150" height="55" rx="10" fill="#0d9488"/>
+          <text x="325" y="42" fill="#fff" font-family="Cairo" font-weight="bold" font-size="14" text-anchor="middle">ذاكرة المخبأ L2 Cache</text>
+          <text x="325" y="60" fill="#ccfbf1" font-family="JetBrains Mono" font-size="11" text-anchor="middle">High Speed</text>
+
+          <rect x="250" y="100" width="150" height="55" rx="10" fill="#2563eb"/>
+          <text x="325" y="126" fill="#fff" font-family="Cairo" font-weight="bold" font-size="14" text-anchor="middle">الجسر الشمالي / RAM</text>
+          <text x="325" y="144" fill="#dbeafe" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Northbridge &amp; VGA</text>
+
+          <rect x="490" y="100" width="160" height="55" rx="10" fill="#475569"/>
+          <text x="570" y="126" fill="#fff" font-family="Cairo" font-weight="bold" font-size="14" text-anchor="middle">الجسر الجنوبي Southbridge</text>
+          <text x="570" y="144" fill="#e2e8f0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">HDD / USB / I/O</text>
+
+          <line x1="150" y1="42" x2="250" y2="42" stroke="#f59e0b" stroke-width="4"/>
+          <text x="200" y="34" fill="#d97706" font-family="JetBrains Mono" font-weight="bold" font-size="11" text-anchor="middle">BSB (خلفي)</text>
+
+          <line x1="150" y1="75" x2="250" y2="122" stroke="#1d4ed8" stroke-width="4"/>
+          <text x="190" y="116" fill="#1d4ed8" font-family="JetBrains Mono" font-weight="bold" font-size="11" text-anchor="middle">FSB (أمامي)</text>
+
+          <line x1="400" y1="127" x2="490" y2="127" stroke="#64748b" stroke-width="4"/>
+          <text x="445" y="118" fill="#475569" font-family="JetBrains Mono" font-weight="bold" font-size="11" text-anchor="middle">Internal Bus</text>
+
+          <rect x="130" y="180" width="420" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="340" y="203" fill="#92400e" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">حديثاً (منذ 2009): دُمج الجسران في شريحة واحدة تُسمى PCH وانتقل متحكم RAM/VGA للمعالج</text>
+        </svg>
+        <div class="diagram-caption">مخطط معمارية النواقل المزدوجة (DIB) والجسر الشمالي والجنوبي وتطورها إلى PCH</div>
+      </div>
+
+      <h4>4. معايير اختيار اللوحة الرئيسية (10 معايير)</h4>
+      <p>(1) <strong>عامل الشكل (<span class="ltr">Form Factor</span>):</strong> يحدد أبعاد اللوحة وحاوية النظام المناسبة مثل <span class="ltr">AT, ATX, microATX, BTX, WTX, E-ATX, Mini-ITX</span>. (2) <strong>طقم الشرائح <span class="ltr">Main Chipset</span></strong>. (3) <strong>أعلى تردد للناقل الأمامي <span class="ltr">FSB</span></strong>. (4) <strong>قاعدة تركيب المعالج <span class="ltr">Socket</span></strong>. (5) <strong>نوع وتردد وأقصى سعة <span class="ltr">RAM</span></strong>. (6) <strong>بطاقات التوسعة والمحولات المدمجة أو المنفصلة</strong>. (7) <strong>المنافذ والطرفيات المدعومة افتراضياً</strong>. (8) <strong>تقنيات توصيل القرص الصلب (<span class="ltr">SATA, PATA, RAID, M.2</span>)</strong>. (9) <strong>نوع مزود الطاقة وجهوده</strong>. (10) <strong>الاسم التجاري والشركة المصنعة</strong> مثل <span class="ltr">Gigabyte, Asus, MSI, Intel, Biostar</span> (مثال: <span class="ltr">GA-G41M-Combo</span>).</p>
+      <a href="#simp-ch2" class="jump-simp" onclick="jumpToSimp('simp-ch2')">افهم الفصل الثاني بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (تفاصيل السكاشن 2 و 3 + فحص الباور سبلاي)</h3>
+      <ul>
+        <li><strong>أحجام حاوية النظام (<span class="ltr">System Case</span>) وعدد الهاردات (السكشن 2 و 3):</strong>
+          <ul>
+            <li><strong><span class="ltr">Full Tower</span>:</strong> للأجهزة الضخمة، يستوعب <strong>4 إلى 6 هاردات</strong>، ويدعم لوحات <span class="ltr">E-ATX, ATX</span>.</li>
+            <li><strong><span class="ltr">Mid Tower</span>:</strong> للاستخدام العام، يستوعب <strong>2 إلى 4 هاردات</strong>، ويدعم لوحات <span class="ltr">ATX, BTX</span>.</li>
+            <li><strong><span class="ltr">Mini Tower / Desktop</span>:</strong> للمكاتب الصغيرة، يستوعب <strong>1 إلى 2 هارد</strong>، ويدعم لوحات <span class="ltr">micro-ATX, Mini-ATX, DTX</span>.</li>
+          </ul>
+        </li>
+        <li><strong>معلومة خطيرة عن اللوحة الأم (السكشن 2):</strong> البوردة مصنوعة من طبقات زجاجية مرنة (لا تنكسر بسهولة) وتمر في ظهرها مسارات الطاقة والبيانات؛ إذا تعرضت لخدش عميق قطع المسارات، فلن تعمل مرة أخرى!</li>
+        <li><strong>شريحتا <span class="ltr">Dual BIOS</span> (القائد والتابع - السكشن 2):</strong> في اللوحات المزودة بشريحتين (<span class="ltr">M_BIOS</span> الرئيسية/القائد و<span class="ltr">B_BIOS</span> الاحتياطية/التابع)، إذا تلفت الرئيسية تحل الاحتياطية محلها. وإذا تلفت الاثنتان، ننزع الشريحة وننسخ السوفت وير من بوردة سليمة مطابقة على مبرمجة خارجية أو شريحة جديدة ونعيد تركيبها.</li>
+        <li><strong>منافذ الطاقة على اللوحة (<span class="ltr">AT</span> vs <span class="ltr">ATX</span> - السكشن 2):</strong> منفذ <span class="ltr">AT</span> القديم كان عبارة عن سنون، أما <span class="ltr">ATX</span> الحديث فهو عبارة عن فتحات (20 أو 24 فتحة ثابتة لتغذية اللوحة بالكامل) بالإضافة إلى منفذ طاقة مستقل للمعالج (4 أو 8 فتحات).</li>
+        <li><strong>ألوان منافذ <span class="ltr">USB</span> والسرعة (السكشن 2):</strong> منفذ <span class="ltr">USB 2.0</span> لونه <strong>أسود أو أبيض</strong>، ومنفذ <span class="ltr">USB 3.0</span> لونه <strong>أزرق</strong>. عند توصيل فلاشة <span class="ltr">USB 3</span> في منفذ <span class="ltr">USB 2</span>، تعمل بسرعة <span class="ltr">USB 2</span> الأبطأ (توافق عكسي).</li>
+      </ul>
+      <a href="#simp-ch2" class="jump-simp" onclick="jumpToSimp('simp-ch2')">افهم تريكات البوردة والباور بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>تريكات <span class="ltr">Address Bus</span>:</strong> عرض ناقل العناوين هو الذي يحدد أقصى حجم RAM يتعامل معه المعالج بالقانون $2^{\text{Address Bus Width}}$. فـ 32 بت = $2^{32} = 4\text{ GB}$ كحد أقصى!</li>
+        <li><strong>تريكات <span class="ltr">USB</span> و <span class="ltr">IEEE 1394</span>:</strong> منفذ <span class="ltr">USB</span> يدعم توصيل حتى <strong>127 جهازاً</strong>، بينما منفذ <span class="ltr">IEEE 1394 (FireWire)</span> يدعم حتى <strong>63 جهازاً</strong>.</li>
+        <li><strong>المقارنة الذهبية:</strong> شريحة الجسر الشمالي <span class="ltr">Northbridge</span> أسرع وتسخن لذا عليها <span class="ltr">Heatsink</span>، بينما الجنوبي <span class="ltr">Southbridge</span> أبطأ ولا يسخن فلا يحتاج مبرداً.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch2">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>إيه هي اللوحة الأم (Motherboard)؟</strong> اعتبرها "المدينة" اللي كل سكان الكمبيوتر عايشين فيها وبيكلموا بعض من خلالها. فيها شوارع مطبوعة اسمها <strong>النواقل (Buses)</strong>، ودي 3 أنواع: شارع بيمشي فيه البضاعة (<strong>Data Bus</strong>)، وشارع عليه يافطة العنوان (<strong>Address Bus</strong> — وكل ما زادت حارات العناوين قدرت تركب رامات أكبر)، وإشارة مرور بتقول إحنا هنقرأ ولا هنكتب (<strong>Control Bus</strong>).</p>
+      <p><strong>المديرين الكبار على البوردة (Northbridge و Southbridge):</strong><br>
+      - زمان كان فيه اتنين مديرين: <strong>الجسر الشمالي (Northbridge)</strong> وده مدير العمليات السريعة، قاعد جنب المعالج بالظبط وبيوصل بين المعالج والرامات وكارت الشاشة، وعشان شغله سريع بيسخن جداً فبنحط عليه حتة ألومنيوم للتبريد (Heatsink).<br>
+      - <strong>الجسر الجنوبي (Southbridge)</strong> ده مدير الحاجات الهادية البطيئة تحت في البوردة (الهارد، اليو إس بي، الصوت، النت) ومبيكلمش المعالج مباشرة لازم يعدي على الشمالي الأول.<br>
+      - من أول سنة <strong>2009</strong>، الشركات قالت طب ليه اللفة دي؟ حطوا شغل الجسر الشمالي جوا المعالج نفسه، ودمجوا الباقي في شريحة واحدة اسمها <strong>PCH</strong>!</p>
+      <p><strong>شريحة BIOS وبطارية CMOS (القائد والتابع):</strong> الـ <strong>BIOS</strong> ده القائد اللي متخزن جواه خطة صحيان الجهاز الصبح (يفحص القطع POST ويقوم الويندوز). أما <strong>CMOS</strong> فهي نوتة صغيرة بتسجل الساعة والتاريخ والباسورد، وعشان النوتة دي متتمسحش لما تفصل الفيشة، حطينالها حجر ساعة مدور 3 فولت اسمه <strong>بطارية CMOS</strong>. لو الحجر ده فضي، كل ما تفتح الجهاز تلاقي الساعة رجعت لسنة قديمة!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل الثاني</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. الشريحة المسؤولة عن التنسيق بين المعالج والذاكرة RAM وفتحة بطاقة العرض وتُثبّت عليها قطعة تبريد معدنية نظراً لسرعتها العالية هي:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! شريحة الجسر الشمالي Northbridge Chipset.')">شريحة الجسر الشمالي (Northbridge)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الجسر الجنوبي يتعامل مع الوحدات البطيئة ولا يحتاج تبريداً.')">شريحة الجسر الجنوبي (Southbridge)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'CMOS ذاكرة لحفظ الإعدادات والوقت.')">شريحة CMOS</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. إذا كان عرض ناقل العنونة (Address Bus) في معالج يساوي 32 خطاً، فإن أقصى سعة ذاكرة عشوائية RAM يمكن عنونتها نظرياً هي:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, '2 جيجابايت تعادل 2 أس 31.')">2 Gigabyte</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! 2 أس 32 تساوي 4 جيجابايت تقريباً.')">4 Gigabyte</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '16 جيجابايت تتطلب 34 خط عنونة.')">16 Gigabyte</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. في معمارية الناقل المستقل المزدوج (DIB)، الناقل المخصص للربط المباشر بين وحدة المعالجة المركزية CPU وذاكرة المخبأ L2 Cache هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'FSB يربط المعالج بالذاكرة الرئيسية RAM.')">ناقل الجانب الأمامي (FSB)</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! ناقل الجانب الخلفي Back Side Bus (BSB).')">ناقل الجانب الخلفي (BSB)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الناقل الخارجي يربط الطرفيات.')">الناقل الخارجي (External Bus)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. أقصى عدد من الأجهزة الطرفية يمكن توصيله بناقل التسلسل العام (USB) مقارنة بناقل (IEEE 1394 FireWire) على الترتيب هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! USB يدعم 127 جهازاً، و IEEE 1394 يدعم 63 جهازاً.')">127 جهازاً لـ USB و 63 جهازاً لـ IEEE 1394</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'العكس غير صحيح.')">63 جهازاً لـ USB و 127 جهازاً لـ IEEE 1394</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الرقمان غير دقيقين.')">256 جهازاً لكليهما</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. في اللوحات الرئيسية الحديثة لشركة Intel (منذ 2009)، تم دمج وظائف الجسر الشمالي والجنوبي في شريحة واحدة تُسمى:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'ICH هو الاسم القديم للجسر الجنوبي في إنتل.')">ICH</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! Platform Controller Hub (PCH).')">PCH (Platform Controller Hub)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'FRU تعني قطع الغيار البديلة.')">FRU</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل الثالث ==================== -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل الثالث: وحدة المعالجة المركزية (<span class="ltr">CPU</span>)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch3"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرات 6 و 7)</h3>
+      <h4>1. نظرة عامة ومكونات المعالج الداخلية</h4>
+      <p>المعالج (<span class="ltr">Processor / Microprocessor / CPU</span>) هو الشريحة الأهم في الحاسب، ويضم ملايين الترانزستورات المطبوعة على السيليكون. يتكون داخلياً من:</p>
+      <ul>
+        <li><strong>وحدة الحساب والمنطق (<span class="ltr">Arithmetic Logic Unit - ALU</span>):</strong> تنفيذ العمليات الحسابية (الجمع، الطرح) والمنطقية والعمليات أحادية المعامل (<span class="ltr">Bitwise Operations</span>). إذا تجاوز الناتج سعة المعالج تُرفع راية <span class="ltr">Arithmetic Overflow Flag</span> في سجل العلامات (<span class="ltr">Flags Register</span>).</li>
+        <li><strong>وحدة التحكم (<span class="ltr">Control Unit - CU</span>):</strong> تنظم جلب التعليمات وفك تشفيرها وتنفيذها وتوجيه بقية الوحدات.</li>
+        <li><strong>سجلات المعالج (<span class="ltr">Processor Registers</span>):</strong> تمد <span class="ltr">ALU</span> بالمعاملات وتخزن النتائج الفورية، ومنها عداد البرنامج (<span class="ltr">Program Counter - PC</span>) الذي يتتبع عنوان التعليمة التالية.</li>
+        <li><strong>ذاكرة التخزين المؤقت (<span class="ltr">Cache Memory</span>):</strong> أصغر وأسرع ذاكرة بين المعالج و<span class="ltr">RAM</span> وتنقسم إلى مستويات <span class="ltr">L1, L2, L3</span>.</li>
+      </ul>
+      <p><strong>دورة عمل المعالج (<span class="ltr">Instruction Cycle</span>) من المحاضرة 6:</strong> تمر بأربع خطوات: (1) <strong>الجلب (<span class="ltr">Fetch</span>)</strong> من الذاكرة عبر عنوانها، (2) <strong>فك الترميز (<span class="ltr">Decode</span>)</strong> إلى لغة 0 و1 وتقسيم التعليمة إلى شفرة تشغيل (<span class="ltr">Opcode</span>) ومعاملات (<span class="ltr">Operands</span>) بمساعدة <span class="ltr">Microprogram</span>، (3) <strong>التنفيذ (<span class="ltr">Execute</span>)</strong> في <span class="ltr">ALU</span>، و(4) <strong>التخزين أو إعادة الكتابة (<span class="ltr">Store / Write-back</span>)</strong>. وفي المعالجات الحديثة تُنفذ هذه المراحل لعدة تعليمات بالتوازي عبر تقنية <strong>خطوط الأنابيب (<span class="ltr">Pipelining</span>)</strong>.</p>
+      <p><strong>الشركات المنتجة:</strong> <strong><span class="ltr">Intel</span></strong> (أنتجت أول معالج دقيق <strong><span class="ltr">Intel 4004</span> عام 1971</strong> بـ 2300 ترانزستور، 60 ألف عملية/ثانية، ويعنون 640 بايت فقط؛ ثم <span class="ltr">8086, Pentium I..IV, Core 2, Core i3/i5/i7</span>، ومعالجات <strong><span class="ltr">Xeon</span></strong> للخوادم مع أطقم شرائح <span class="ltr">C200/C600</span>)، و<strong><span class="ltr">AMD</span></strong> (<span class="ltr">K5, K6, Athlon, Phenom, Ryzen</span>، ومعالجات <strong><span class="ltr">Threadripper</span></strong> لمحطات العمل، و<strong><span class="ltr">Opteron / EPYC</span></strong> للخوادم)، وتحالف <strong><span class="ltr">AIM</span></strong> (<span class="ltr">Apple, IBM, Motorola</span>) الذي أنتج معالجات <strong><span class="ltr">PowerPC</span></strong>.</p>
+
+      <h4>2. مكونات لوحة المعالج الثلاثة (<span class="ltr">CPU Package Components</span>)</h4>
+      <ol>
+        <li><strong>القلب (<span class="ltr">Die</span>):</strong> مربع صغير من مادة شبه موصلة (السيليكون) في الوسط يضم المكونات الداخلية (الأنوية <span class="ltr">Cores</span> وذاكرة <span class="ltr">Cache</span>).</li>
+        <li><strong>الركيزة (<span class="ltr">Substrate</span>):</strong> السطح السفلي الأخضر غالباً، وهو لوحة إلكترونية مطبوعة (<span class="ltr">PCB</span>) صغيرة يُبنى عليها الواجهة الكهربية والميكانيكية التي تصل <span class="ltr">Die</span> بقاعدة اللوحة الرئيسية.</li>
+        <li><strong>سطح التبريد (<span class="ltr">Heat Spreader</span>):</strong> السطح العلوي الفضي، واجهة حرارية (<span class="ltr">Thermal Interface</span>) تنقل الحرارة من القلب إلى المشتت (<span class="ltr">Heatsink</span>)، ويُطبع عليه اسم الشركة والموديل والتردد و<span class="ltr">FSB</span> وحجم الكاش والفولت.</li>
+      </ol>
+
+      <h4>3. أشكال واجهات المعالج وقواعد التوصيل</h4>
+      <ul>
+        <li><strong>واجهات التوصيل:</strong> (1) <strong><span class="ltr">PGA (Pin Grid Array)</span>:</strong> السنون على المعالج والثقوب في القاعدة (استخدمتها Intel حتى 2004 وتستخدمها AMD في عدة أجيال). (2) <strong><span class="ltr">BGA (Ball Grid Array)</span>:</strong> كرات لحام صغيرة بدلاً من السنون (تُلحم مباشرة على البوردة بنسبة 95% كما في اللابتوب ومعالجات PowerPC). (3) <strong><span class="ltr">LGA (Land Grid Array)</span>:</strong> نقاط ذهبية مسطحة على المعالج وملامسات داخل القاعدة (ظهرت عام 2004 وتستخدمها Intel ومعالجات AMD الحديثة).</li>
+        <li><strong>قواعد التوصيل:</strong> (1) <strong>قاعدة الموصل ذو الطرف الواحد (<span class="ltr">SEC / Slot 1</span>):</strong> تشبه فتحات التوسعة ويُركب المعالج عمودياً (استُخدمت في <span class="ltr">Pentium II</span> وبدايات <span class="ltr">Pentium III</span>). (2) <strong>قاعدة ذات قوة إدخال صفرية (<span class="ltr">ZIF Socket</span>):</strong> مربعة ولها ذراع جانبي (<span class="ltr">Lever</span>) لتثبيت المعالج دون الضغط عليه يدوياً، وتنقسم إلى مقبس <span class="ltr">PGA</span> ومقبس <span class="ltr">LGA</span>.</li>
+      </ul>
+
+      <h4>4. جدول توافقية أشهر قواعد التوصيل (<span class="ltr">Sockets</span>)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المقبس / الواجهة</th><th>السنة</th><th>عدد السنون</th><th>سرعة الناقل</th><th>المعالجات المتوافقة</th></tr></thead>
+          <tbody>
+            <tr><td class="ltr">DIP / PLCC</td><td>1970s-80s</td><td>40 / 68, 132</td><td>5 - 40 MHz</td><td>Intel 8086, 8088, 80186, 80286, 80386</td></tr>
+            <tr><td class="ltr">Socket 1 / Socket 7 (PGA)</td><td>1989 / 1994</td><td>169 / 321</td><td>16 - 66 MHz</td><td>Intel 80486 / Pentium, Pentium MMX, AMD K6</td></tr>
+            <tr><td class="ltr">Slot 1 (SEC)</td><td>1997</td><td>242</td><td>66 - 133 MHz</td><td>Intel Pentium II, III</td></tr>
+            <tr><td class="ltr">Socket 370 (PGA)</td><td>1999</td><td>370</td><td>66 - 133 MHz</td><td>Intel Pentium III, Celeron, VIA C3</td></tr>
+            <tr><td class="ltr">Socket 478 / Socket N (PGA)</td><td>2000</td><td>478</td><td>100 - 200 MHz</td><td>Intel Pentium 4, Celeron</td></tr>
+            <tr><td class="ltr">LGA 775 / Socket T (LGA)</td><td>2004</td><td>775</td><td>1600 MHz</td><td>Pentium 4/D, Core 2 Duo, Core 2 Quad, Xeon</td></tr>
+            <tr><td class="ltr">LGA 1155 / Socket H2</td><td>2011</td><td>1155</td><td>5.7 GT/s</td><td>Intel Core 2nd Gen (Sandy Bridge) &amp; 3rd Gen (Ivy Bridge)</td></tr>
+            <tr><td class="ltr">rPGA 988B / Socket G2</td><td>2011</td><td>988</td><td>2.5, 4.8 GT/s</td><td>Intel Core i3/i5/i7 (2000, 3000) للمحمول Notebook</td></tr>
+            <tr><td class="ltr">LGA 1150 / Socket H3</td><td>2013</td><td>1150</td><td>—</td><td>Intel 4th Gen (Haswell) &amp; 5th Gen (Broadwell)</td></tr>
+            <tr><td class="ltr">LGA 1151 / Socket H4</td><td>2015</td><td>1151</td><td>5 - 8 GT/s</td><td>Intel 6th (Skylake), 7th (Kaby Lake), 8th &amp; 9th Gen (Coffee Lake)</td></tr>
+            <tr><td class="ltr">Socket AM4</td><td>2017</td><td>1331</td><td>—</td><td>AMD Ryzen 3/5/7/9 (1000 to 5000 Series / Zen 3)</td></tr>
+            <tr><td class="ltr">LGA 1200 / LGA 1700</td><td>2020 / 2021</td><td>1200 / 1700</td><td>—</td><td>Intel 10th &amp; 11th Gen / Intel 12th Gen (Alder Lake)</td></tr>
+            <tr><td class="ltr">Socket AM5 (LGA)</td><td>2022</td><td>1718</td><td>—</td><td>AMD Ryzen 7000 Series (Zen 4)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a href="#simp-ch3" class="jump-simp" onclick="jumpToSimp('simp-ch3')">افهم الفصل الثالث بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (خطوات تركيب المعالج وتبريد المعالج - السكشن 4)</h3>
+      <ul>
+        <li><strong>خطوات تركيب معالج <span class="ltr">LGA</span> بأمان:</strong> (1) تحرير ذراع التثبيت (<span class="ltr">Lever</span>) ورفعه لتحرير الغطاء المعدني (<span class="ltr">Load Plate</span>). (2) رفع الغطاء وإزالة الغطاء البلاستيكي الواقي. (3) مطابقة علامة التوجيه <strong><span class="ltr">Notch</span></strong> (فتحتان أمامهما قوسان في القاعدة، أو مثلث/سهم ذهبي في زاوية المعالج وزاوية المقبس) ووضع المعالج عمودياً برفق تام <strong>دون بذل أي قوة ضغط يدوية</strong> (لأنها قاعدة <span class="ltr">ZIF</span>). (4) إغلاق الغطاء المعدني ثم إنزال ذراع التثبيت وقفله في مكانه.</li>
+        <li><strong>تحذير عملي من السكشن:</strong> تركيب المعالج في اتجاه خاطئ أو الضغط عليه بالقوة يؤدي إلى ثني السنون/الملامسات واحتراق المعالج واللوحة الأم معاً!</li>
+        <li><strong>تطور وسائل تبريد المعالج (السكشن 4):</strong> كلما زادت قدرة المعالج وعدد مكوناته زادت حرارته، وتطورت وسائل تبريده من: <strong>التبريد الهوائي</strong> (مشتت معدني <span class="ltr">Heatsink</span> + مروحة <span class="ltr">CPU Fan</span>) &larr; إلى <strong>التبريد المائي (<span class="ltr">Liquid Cooling</span>)</strong> &larr; ثم تبريد الفريون والهيدروجين (للمعلومات المتقدمة).</li>
+      </ul>
+      <a href="#simp-ch3" class="jump-simp" onclick="jumpToSimp('simp-ch3')">افهم تركيب المعالج بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>تسمية المقابس بين Intel و AMD:</strong> شركات مثل <strong>Intel</strong> تسمي المقبس برقم يعكس <strong>عدد السنون/الملامسات</strong> بالضبط (مثل <span class="ltr">LGA 775, LGA 1151, LGA 1700</span>)، بينما <strong>AMD</strong> غالباً تستخدم أسماء <strong>لا تعبر عن عدد السنون</strong> (مثل <span class="ltr">Socket AM4</span> الذي يحتوي فعلياً على <strong>1331</strong> سناً، و<span class="ltr">AM5</span> الذي يحتوي على <strong>1718</strong> ملامساً).</li>
+        <li><strong>الفرق بين <span class="ltr">Multi-core</span> و <span class="ltr">Multiprocessor</span> و <span class="ltr">SoC</span>:</strong> متعدد النواة (<span class="ltr">Multi-core</span>) يعني عدة أنوية داخل شريحة معالج واحدة؛ متعدد المعالجات (<span class="ltr">Multiprocessor</span>) يعني تركيب أكثر من شريحة معالج مستقلة على نفس البوردة (مثل <span class="ltr">Xeon</span> و<span class="ltr">Opteron</span>)؛ ونظام على شريحة (<span class="ltr">SoC</span>) يدمج المعالج مع كارت الشاشة والطرفيات في شريحة واحدة.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch3">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>المعالج (CPU) ده "المخ" اللي بيفكر في الجهاز:</strong> جواه ملايين المفاتيح الإلكترونية الصغننة جداً اسمها <strong>ترانزستورات</strong> (زمان كانت بحجم الكرسي، دلوقتي حجمها 3 و7 نانومتر!). جوا المخ ده فيه 3 أقسام: <strong>ALU</strong> (الآلة الحاسبة اللي بتجمع وتقارن)، <strong>CU</strong> (المدير اللي بيجيب الأوامر ويوزعها)، و<strong>Cache</strong> (مكتب سكرتارية سريع جداً جنب المعالج بيحفظ الحاجات المتكررة عشان ميروحش للرامات البطيئة).</p>
+      <p><strong>شكل المعالج من بره 3 طبقات فوق بعض:</strong> من تحت لوحة خضراء فيها نقط نحاس اسمها <strong>الركيزة (Substrate)</strong>، في النص شريحة السيليكون الغالية اللي فيها المخ واسمها <strong>القلب (Die)</strong> ودي مش بنشوفها، ومن فوق غطاء فضي اسمه <strong>سطح التبريد (Heat Spreader)</strong> مكتوب عليه اسم المعالج وسرعته وبيطرد الحرارة للمروحة.</p>
+      <p><strong>الفرق بين PGA و LGA في كلمة واحدة:</strong><br>
+      - <strong>PGA (القديم / وبعض AMD):</strong> السنون طالعة من <strong>المعالج نفسه</strong> (زي المشط) وبتركب في خرام في البوردة.<br>
+      - <strong>LGA (الحديث / Intel و Ryzen 7000):</strong> المعالج من تحت <strong>أملس تماماً</strong> عبارة عن نقط ذهبية، والسنون/الملامسات هي اللي موجودة جوا القاعدة على البوردة.<br>
+      - والاتنين اسمهم <strong>ZIF (قوة إدخال صفرية)</strong> يعني بتنزل المعالج في مكانه حسب علامة الـ <strong>Notch</strong> (السهم أو الفتحتين) من غير ما تضغط عليه بصابعك خالص، وتقفل الدراع الحديد وهو هيثبته!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل الثالث</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. في واجهات توصيل المعالج من النوع LGA (Land Grid Array)، أين توجد السنون أو ملامسات التوصيل الدقيقة؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'وجود السنون على المعالج يخص واجهة PGA.')">على السطح السفلي للمعالج</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! في LGA المعالج مسطح وتوجد الملامسات داخل قاعدة التوصيل باللوحة الأم.')">على قاعدة التوصيل باللوحة الرئيسية</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'سطح التبريد يقع أعلى المعالج.')">على سطح التبريد Heat Spreader</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. أول معالج دقيق أنتجته شركة Intel عام 1971 وكان يحتوي على 2300 ترانزستور هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! معالج Intel 4004 عام 1971.')">Intel 4004</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '8086 ظهر لاحقاً في أواخر السبعينيات.')">Intel 8086</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Pentium ظهر في التسعينيات.')">Intel Pentium</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. المكون الأوسط في لوحة المعالج الذي يُصنع من السيليكون ويحتوي على وحدات الحساب والمنطق والتحكم وذاكرة الكاش هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الركيزة Substrate هي اللوحة الخضراء السفلية.')">الركيزة (Substrate)</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! القلب Die هو شريحة السيليكون الداخلية.')">القلب (Die)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'سطح التبريد هو الغطاء المعدني العلوي.')">سطح التبريد (Heat Spreader)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. يُقصد بمصطلح قاعدة التوصيل ذات قوة الإدخال الصفرية (ZIF):</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! يتم وضع المعالج في مكانه دون بذل أي قوة ضغط يدوية ثم يُغلق الذراع لتثبيته.')">تركيب المعالج على القاعدة دون بذل أي قوة ضغط لإدخاله</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'المعالج يحتاج طاقة كهربية للعمل.')">تشغيل المعالج بدون تيار كهربي</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'BGA هو المعالج الملحوم باللوحة.')">لحام المعالج مباشرة باللوحة الأم</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. أي من قواعد التوصيل التالية صُمم لمعالجات AMD Ryzen 7000 الحديثة (2022) ويحتوي على 1718 ملامساً؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'AM4 يدعم أجيال Ryzen 1000 إلى 5000 ويحتوي 1331 سناً.')">Socket AM4</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'إجابة دقيقة! Socket AM5 عام 2022 بـ 1718 ملامساً.')">Socket AM5</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'LGA 1700 مخصص لمعالجات Intel الجيل 12.')">LGA 1700</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل الرابع ==================== -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل الرابع: الذاكرة الرئيسية العشوائية (<span class="ltr">Main Memory / RAM</span>)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch4"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرة 8)</h3>
+      <h4>1. مقارنة SRAM و DRAM وهرمية الذاكرة</h4>
+      <ul>
+        <li><strong>الذاكرة المتطايرة (<span class="ltr">Volatile</span>):</strong> تفقد محتواها بانقطاع الكهرباء مثل <span class="ltr">RAM</span>، بعكس الذاكرة غير المتطايرة (<span class="ltr">Non-Volatile</span>) مثل <span class="ltr">ROM</span> والقرص الصلب.</li>
+        <li><strong><span class="ltr">SRAM (Static RAM)</span>:</strong> أسرع وأغلى ثمناً لأنها <strong>لا تحتاج إلى إنعاش (<span class="ltr">Refresh</span>)</strong>، لذا تُستخدم في تصنيع ذاكرة المخبأ (<span class="ltr">Cache L1/L2/L3</span>).</li>
+        <li><strong><span class="ltr">DRAM (Dynamic RAM)</span>:</strong> أرخص وأكبر سعة فتُصنع منها الذاكرة الرئيسية <span class="ltr">RAM</span>، لكنها <strong>تحتاج لإنعاش (<span class="ltr">Refresh</span>) كل عدة نانو ثانية</strong>، وخلال لحظة الإنعاش لا يستطيع المعالج الوصول إليها وتُسمى هذه الفترة <strong>حالة الانتظار (<span class="ltr">Wait State</span>)</strong>.</li>
+        <li><strong>قانون السعة الكلية للذاكرة:</strong> $\text{السعة الكلية} = \text{عدد البنوك (Banks)} \times \text{حجم اللوح الواحد (MB/GB)}$.</li>
+      </ul>
+
+      <h4>2. أشكال ألواح الذاكرة (<span class="ltr">RAM Form Factors</span>) وعلامات التمييز (<span class="ltr">Notches</span>)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الشكل / التغليف</th><th>عرض الناقل</th><th>عدد الأسنان (<span class="ltr">Pins</span>) وأماكن الفتحات (<span class="ltr">Notches</span>)</th><th>ملاحظات ومواصفات</th></tr></thead>
+          <tbody>
+            <tr><td><strong><span class="ltr">SIMM</span></strong><br>Single In-Line Memory Module</td><td>32-bit</td><td>30 سن (3.5 بوصة) أو 72 سن (4.25 بوصة)؛ الشرائح على جانب واحد.</td><td>منقرضة حالياً، كانت تُركب في أزواج.</td></tr>
+            <tr><td><strong><span class="ltr">RIMM</span></strong><br>Rambus In-Line Memory Module</td><td>16-bit تسلسلي</td><td>184 سن؛ بها <strong>فتحتان (<span class="ltr">2 Notches</span>) متجاورتان في المنتصف</strong>.</td><td>تُسخن بشدة لذا تغطى بغطاء معدني (<span class="ltr">Heatsink</span>)، ويجب ملء كل الفتحات أو وضع شرائح فارغة <strong><span class="ltr">CRIMM</span></strong>.</td></tr>
+            <tr><td><strong><span class="ltr">DIMM (SDRAM)</span></strong><br>Dual In-Line Memory Module</td><td>64-bit</td><td>168 سن (84 على كل جانب)؛ بها <strong>فتحتان (<span class="ltr">2 Notches</span>) متباعدتان</strong> (واحدة في المنتصف وأخرى على الطرف).</td><td>تعمل متزامنة مع تردد الناقل (PC66, PC100, PC133) بجهد 3.3V.</td></tr>
+            <tr><td><strong><span class="ltr">DIMM (DDR)</span></strong><br>Double Data Rate</td><td>64-bit</td><td><strong>فتحة واحدة (<span class="ltr">1 Notch</span>) فقط</strong> يختلف موقعها حسب الجيل:<br>• DDR1: 184 سن (2.5V)<br>• DDR2: 240 سن (1.8V)<br>• DDR3: 240 سن (1.5V / 1.35V)<br>• DDR4: 288 سن (1.2V)<br>• DDR5: 288 سن (من السكشن)</td><td>تؤدي عمليتي نقل في الذبذبة الواحدة (مقدمة ومؤخرة النبضة). في الحاسب المحمول تُسمى <strong><span class="ltr">SO-DIMM</span></strong> (200 سن لـ DDR1/2، و204 سن لـ DDR3، و260 سن لـ DDR4).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
+          <!-- RIMM -->
+          <rect x="30" y="20" width="620" height="42" rx="4" fill="#1e293b"/>
+          <rect x="315" y="48" width="12" height="14" fill="#f8fafc"/>
+          <rect x="345" y="48" width="12" height="14" fill="#f8fafc"/>
+          <text x="340" y="45" fill="#fbbf24" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">RIMM (184 Pin): فتحتان (2 Notches) متجاورتان في المنتصف + تحتاج CRIMM</text>
+          <!-- SDRAM -->
+          <rect x="30" y="82" width="620" height="42" rx="4" fill="#0f766e"/>
+          <rect x="190" y="110" width="12" height="14" fill="#f8fafc"/>
+          <rect x="350" y="110" width="12" height="14" fill="#f8fafc"/>
+          <text x="340" y="107" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">SDRAM DIMM (168 Pin): فتحتان (2 Notches) متباعدتان (طرف + منتصف)</text>
+          <!-- DDR -->
+          <rect x="30" y="144" width="620" height="42" rx="4" fill="#1d4ed8"/>
+          <rect x="365" y="172" width="12" height="14" fill="#f8fafc"/>
+          <text x="340" y="169" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">DDR1 / DDR2 / DDR3 / DDR4: فتحة واحدة (1 Notch) فقط في موضع مختلف لكل جيل</text>
+        </svg>
+        <div class="diagram-caption">كيف تميز نوع الذاكرة بالنظر من عدد ومكان الفتحات (Notches) في الحافة السفلية</div>
+      </div>
+
+      <h4>3. قوانين حساب سرعة وعرض نطاق الذاكرة (الكتاب + السكشن 7)</h4>
+      <ul>
+        <li><strong>معدل البيانات (<span class="ltr">Data Rate</span> بوحدة <span class="ltr">MT/s</span>):</strong> يساوي ضعف تردد الناقل ($\text{Bus Clock} \times 2$) في ذاكرة DDR. (مثال: تردد 100 MHz يعطي $200\text{ MT/s}$، وإذا أُعطيت السرعة بـ <span class="ltr">MT/s</span> وأردت التردد الأصلي نقسم على 2).</li>
+        <li><strong>عرض النطاق الترددي / معدل النقل (<span class="ltr">Bandwidth / Transfer Rate</span> بوحدة <span class="ltr">MB/s</span>):</strong> $\text{Data Rate (MT/s)} \times 8\text{ Bytes}$ (لأن عرض الناقل 64 بت = 8 بايت). مثال: ذاكرة <code>DDR-400</code> تنقل $400 \times 8 = 3200\text{ MB/s}$ لذا تُسمى تجارياً <code>PC-3200</code>.</li>
+      </ul>
+      <a href="#simp-ch4" class="jump-simp" onclick="jumpToSimp('simp-ch4')">افهم الفصل الرابع بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (مكونات لوح الرام والطريقة التوافقية - السكشن 6 و 7)</h3>
+      <ul>
+        <li><strong>مكونات لوح الذاكرة عملياً (السكشن 6):</strong> (1) جسم اللوح المطبوع وعليه شرائح التخزين (<span class="ltr">Chipset</span>). (2) الأسنان الذهبية (<span class="ltr">Pins</span>) مقسومة بالتساوي على الوجهين (مثلاً 184 سن = 92 على كل وجه). (3) فتحة التوجيه (<span class="ltr">Notch</span>) لمنع التركيب العكسي وتحديد النوع. (4) شريحة صغيرة جداً تُسمى <strong><span class="ltr">SPD (Serial Presence Detect)</span></strong> تحفظ مواصفات الرام (السعة، التردد، التواقيت) لتعريفها للـ BIOS.</li>
+        <li><strong>الطريقة التوافقية عند تركيب رامتين مختلفتين في السرعة (السكشن 7):</strong> إذا ركّبت رامتين إحداهما بسرعة <code>800 MT/s</code> والأخرى <code>1066 MT/s</code>، يعمل النظام بالطريقة التوافقية على <strong>السرعة الأقل (800)</strong>؛ أما إذا أُجبرت البوردة يدوياً من البيوس على تشغيل الرام الأبطأ بالسرعة الأكبر (1066) فلن يستجيب الجهاز أو سيهنج!</li>
+        <li><strong>قاعدة التطور في أجيال DDR (السكشن 6):</strong> مع الانتقال من DDR1 إلى DDR5: <strong>السرعة تزيد، السعة تزيد، عدد السنون يزيد، بينما الفولت (Voltage) يقل</strong> (من 2.5V إلى 1.8V ثم 1.5V ثم 1.2V).</li>
+      </ul>
+      <a href="#simp-ch4" class="jump-simp" onclick="jumpToSimp('simp-ch4')">افهم الرامات وحساباتها بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>قانون التحويل السريع:</strong> لإيجاد الاسم التجاري (<span class="ltr">PC-xxxx</span>) من سرعة الذاكرة (<span class="ltr">DDR-xxx</span>)، اضرب الرقم في <strong>8</strong> فوراً! (مثال: <code>DDR3-1600</code> &times; 8 = <code>PC3-12800</code>).</li>
+        <li><strong>شريحة <span class="ltr">CRIMM</span>:</strong> شريحة فارغة لا تحتوي على ذاكرة، وظيفتها فقط إغلاق الدائرة الكهربية في بنوك <span class="ltr">RIMM</span> الفارغة عند استخدام ذاكرة <span class="ltr">RDRAM</span>.</li>
+        <li><strong>ذاكرة <span class="ltr">EDO</span>:</strong> ذاكرة غير متزامنة (<span class="ltr">Asynchronous</span>) زمن وصولها 50–60 نانو ثانية وتوقف إنتاجها.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch4">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>ليه محتاجين RAM أصلاً؟</strong> الهارد عامل زي "المخزن الكبير" اللي في آخر الشارع (واسع بس بطيء)، والـ <strong>RAM</strong> عاملة زي "المكتب" اللي قدام المعالج: أول ما تفتح برنامج أو لعبة، المعالج ينقلها من الهارد يحطها على المكتب (الرام) عشان يشتغل عليها بسرعة. وأول ما تطفي الجهاز، المكتب بيتنضف (ذاكرة متطايرة <span class="ltr">Volatile</span>).</p>
+      <p><strong>الفرق بين SRAM و DRAM:</strong> الـ <strong>SRAM</strong> دي سريعة جداً ومش محتاجة تنعشها بالكهرباء كل شوية، بس غالية نار فبنعمل منها الكاش الصغير جوا المعالج. أما الـ <strong>DRAM</strong> فرخيصة وبنعمل منها الرامات الكبيرة، بس "بتنسى بسرعة" فلازم البوردة تعملها إنعاش (<span class="ltr">Refresh</span>) كل كام نانو ثانية، وفي اللحظة دي المعالج بيقف يستناها (<span class="ltr">Wait State</span>).</p>
+      <p><strong>إزاي تفرق بين أي رامة والتانية في ثانية من الفتحة (Notch)؟</strong><br>
+      - لقيت <strong>فتحتين لازقين في بعض</strong> في النص وعليها غطاء ألومنيوم؟ دي <strong>RIMM (RDRAM)</strong>، ولو سبت بنك فاضي جنبها مش هتشتغل غير لما تحط فيه شريحة فاضية اسمها <strong>CRIMM</strong>.<br>
+      - لقيت <strong>فتحتين بعاد عن بعض</strong> (واحدة في النص وواحدة على الطرف)؟ دي <strong>SDRAM</strong>.<br>
+      - لقيت <strong>فتحة واحدة بس</strong> في النص؟ دي عيلة <strong>DDR</strong>! وكل جيل بيغير مكان الفتحة دي شوية عشان متقدرش تركب رامة DDR3 مكان DDR4 بالغلط!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل الرابع</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. في ذاكرة RDRAM من الشكل RIMM، إذا تم تركيب وحدة ذاكرة واحدة وبقيت فتحة أخرى فارغة على اللوحة، يلزم تركيب شريحة فارغة لإغلاق الدائرة تُسمى:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! Continuity RIMM (CRIMM).')">CRIMM</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'SO-DIMM هي ذاكرة اللابتوب.')">SO-DIMM</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'SPD هي شريحة بيانات الذاكرة.')">SPD</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. إذا كان معدل نقل البيانات لذاكرة هو 1600 MT/s (DDR3-1600)، فإن عرض النطاق الترددي (Bandwidth) لها بوحدة MB/s يساوي:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, '800 MHz هو تردد الناقل وليس عرض النطاق.')">800 MB/s</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! 1600 × 8 = 12800 MB/s (PC3-12800).')">12800 MB/s</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '3200 ناتج ضرب 1600 × 2.')">3200 MB/s</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. تتميز وحدات ذاكرة DDR-SDRAM بوجود:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! فتحة Notch واحدة فقط تختلف في موضعها بين أجيال DDR1 إلى DDR4.')">فتحة (Notch) واحدة فقط في حافة التوصيل</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الفتحتان المتباعدتان تخصان SDRAM.')">فتحتين متباعدتين</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الفتحتان المتجاورتان تخصان RIMM.')">فتحتين متجاورتين</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. الفترة الزمنية التي لا يستطيع فيها المعالج الوصول إلى ذاكرة DRAM أثناء قيامها بعملية الإنعاش (Refresh) تُعرف باسم:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Access Time هو زمن الوصول الكلي.')">Access Time</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! حالة الانتظار Wait State.')">حالة الانتظار (Wait State)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Prefetch هو الجلب المسبق.')">Prefetch</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. عدد نقاط التوصيل (Pins) في بطاقات ذاكرة سطح المكتب DDR4 DIMM هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, '184 سن لـ DDR1.')">184 سن</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '240 سن لـ DDR2 و DDR3.')">240 سن</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! 288 سناً لـ DDR4 DIMM (و260 لنسخة اللابتوب SO-DIMM).')">288 سن</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل الخامس ==================== -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل الخامس: بطاقات التوسعة وبطاقة العرض (<span class="ltr">Expansion & Display Cards</span>)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch5"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرات 9 و 10)</h3>
+      <h4>1. بطاقات وفتحات التوسعة (<span class="ltr">Expansion Cards & Slots</span>)</h4>
+      <p>بطاقات التوسعة (تُعرف بالكروت الداخلية أو واجهات الموائمة <span class="ltr">Interface Adapters</span>) تُركب في فتحات التوسعة على اللوحة الأم لتقوم بأربع مهام رئيسية: (1) توفير مواصفات قياسية محددة، (2) ملاءمة سرعات نقل البيانات بين الطرفيات و<span class="ltr">CPU</span>، (3) تحويل البيانات (<span class="ltr">Transform</span>) من صيغة المعالج لصيغة الجهاز الملحق، و(4) تضخيم الإشارة الإلكترونية. وتُغني الشرائح المدمجة (<span class="ltr">Built-in</span>) مثل رقاقة الصوت <span class="ltr">AC97</span> ورقاقة الشبكة <span class="ltr">Realtek</span> عنها في الاستخدامات القياسية.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>فتحة التوسعة</th><th>اللون الشائع (الكتاب والسكشن 8)</th><th>الاستخدام والخصائص</th></tr></thead>
+          <tbody>
+            <tr><td class="ltr">ISA</td><td>أسود (طويل)</td><td>تقنية قديمة جداً (8/16 بت) انقرضت من اللوحات الحديثة.</td></tr>
+            <tr><td class="ltr">PCI</td><td><strong>أبيض</strong></td><td>الأكثر انتشاراً سابقاً لتركيب كروت الصوت والشبكة والمودم، ونادراً كارت الشاشة.</td></tr>
+            <tr><td class="ltr">AGP</td><td><strong>بني أو أسود</strong> (وأحياناً أصفر/أحمر نادر)</td><td>منفذ مخصص <strong>لبطاقة العرض (الشاشة) فقط</strong> بسرعات 1x, 2x, 4x, 8x.</td></tr>
+            <tr><td class="ltr">PCI Express (PCIe)</td><td><strong>أزرق أو أسود</strong> (أو أصفر)</td><td>الأحدث والأسرع، يتميز بوجود <strong>قفل تثبيت (<span class="ltr">Lock</span>)</strong> في نهايته لحماية كارت الشاشة، ويعمل بخطوط مضاعفة <code>x1, x2, x4, x8, x16</code>.</td></tr>
+            <tr><td class="ltr">AMR / CNR</td><td>بني قصير</td><td><span class="ltr">AMR</span> لكروت الصوت والمودم، و<span class="ltr">CNR</span> للشبكة والمودم.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>2. بطاقة العرض (<span class="ltr">Display / VGA / Video Card</span>) ومكوناتها الخمسة</h4>
+      <p>تتطور دقات العرض القياسية بدءاً من <span class="ltr">VGA (640&times;480)</span> عام 1987 &larr; <span class="ltr">SVGA (800&times;600)</span> &larr; <span class="ltr">XGA (1024&times;768)</span> &larr; <span class="ltr">SXGA (1280&times;1024)</span> &larr; <span class="ltr">UXGA (1600&times;1200)</span>. وتتكون أي بطاقة عرض (بجانب شريحة ROM التي تحمل BIOS البطاقة) من:</p>
+      <ol>
+        <li><strong>موصل ناقل البطاقة (<span class="ltr">Cardbus Connector</span>):</strong> الحافة السفلية التي تحدد واجهة البطاقة (<span class="ltr">PCI, AGP, PCIe</span>).</li>
+        <li><strong>شرائح ذاكرة الفيديو (<span class="ltr">Video RAM / VRAM</span>):</strong> ذاكرة مؤقتة تستقبل بيانات الرسوم من <span class="ltr">CPU</span> وتحدد عمق اللون ودقة الوضوح.</li>
+        <li><strong>شريحة معالج الرسوميات (<span class="ltr">GPU</span>):</strong> تعالج البيانات الرسومية والعمليات ثلاثية الأبعاد (أشهرها <span class="ltr">Nvidia GeForce/Quadro</span> و<span class="ltr">AMD/ATI Radeon</span>). كما توجد وحدة معالجة الرؤية <strong><span class="ltr">VPU (Vision Processing Unit)</span></strong> المخصصة لمهام الذكاء الاصطناعي والتعلم العميق (<span class="ltr">CNN</span>) والروبوتات باستهلاك طاقة منخفض جداً.</li>
+        <li><strong>المحول الرقمي التناظري (<span class="ltr">DAC</span>):</strong> يحول الصورة الرقمية إلى إشارات تناظرية للشاشات التناظرية، وتحدد قدرته عمق الألوان: <strong>16-bit</strong> ينتج <strong>65,536</strong> لوناً، <strong>24-bit</strong> ينتج ما يزيد على <strong>16 مليون</strong> لون (وردت بالكتاب 16 ألفاً سهواً والمقصود 16.7 مليون)، و<strong>32-bit</strong> ينتج ما يزيد على <strong>4000 مليون (4 مليار)</strong> لون.</li>
+        <li><strong>منافذ توصيل الشاشة (<span class="ltr">Monitor Ports</span>):</strong>
+          <ul>
+            <li><strong><span class="ltr">VGA (D-SUB / DB-15)</span>:</strong> أزرق اللون، 15 إبرة في 3 صفوف، ينقل إشارة <strong>تناظرية (<span class="ltr">Analog</span>)</strong> لشاشات CRT القديمة.</li>
+            <li><strong><span class="ltr">DVI</span>:</strong> أبيض أو رمادي، ينقل إشارة <strong>رقمية (<span class="ltr">Digital</span>)</strong> لشاشات LCD لمنع التشويش الناتج عن التحويل المزدوج (رقمي-موجي-رقمي).</li>
+            <li><strong><span class="ltr">HDMI</span>:</strong> ينقل الفيديو الرقمي عالي الدقة (Full HD 1080p وأعلى) <strong>والصوت الرقمي معاً</strong> في الاتجاهين عبر كابل واحد دون ضغط (إصدار HDMI 2.1 يصل إلى <strong>42 Gbps</strong>).</li>
+            <li><strong><span class="ltr">DisplayPort (DP)</span>:</strong> طورته جمعية <strong><span class="ltr">VESA</span></strong>، يدعم نقل الصوت والفيديو وتوصيل <strong>حتى 6 شاشات</strong> متصلة معاً عبر منفذ واحد، ويصل إصدار DP 2.1 إلى <strong>77.37 Gbps</strong> (مكمّل لـ HDMI وليس بديلاً له).</li>
+          </ul>
+        </li>
+      </ol>
+      <a href="#simp-ch5" class="jump-simp" onclick="jumpToSimp('simp-ch5')">افهم الفصل الخامس بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (قواعد التمييز والتوصيل من السكشن 8)</h3>
+      <ul>
+        <li><strong>كيف تميز نوع كارت التوسعة عملياً؟</strong> (1) من الجهاز الطرفي المتصل به، (2) من شكل المنافذ في الواجهة الخلفية للكيسة، (3) من الشرائح على سطح الكارت، أو (4) من الكتيب المرفق <span class="ltr">Manual</span>.</li>
+        <li><strong>قاعدة توصيل كابل الشاشة عند وجود كارت شاشة خارجي (السكشن 8):</strong> إذا كانت البوردة تحتوي على منفذ <span class="ltr">VGA</span> مدمج، وتم تركيب كارت شاشة خارجي (<span class="ltr">Discrete</span>) في فتحة <span class="ltr">PCIe</span> أو <span class="ltr">AGP</span>، <strong>يجب توصيل كابل الشاشة في منفذ الكارت الخارجي</strong> وليس في البوردة؛ لأن الكارت الخارجي يستقل بعملية العرض ويعطل المدمج.</li>
+        <li><strong>التمييز البصري السريع لشقوق التوسعة في المعمل:</strong> الأبيض = <span class="ltr">PCI</span> | البني = <span class="ltr">AGP</span> (لكارت الشاشة القديم) | الأزرق أو الأسود المزود بقفل خلفي = <span class="ltr">PCI Express</span> (لكارت الشاشة الحديث).</li>
+      </ul>
+      <a href="#simp-ch5" class="jump-simp" onclick="jumpToSimp('simp-ch5')">افهم الكروت ومنافذ الشاشة بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>مقارنة <span class="ltr">HDMI 2.1</span> و <span class="ltr">DP 2.1</span>:</strong> سرعة <span class="ltr">HDMI 2.1</span> هي <strong>42 Gbps</strong>، بينما سرعة <span class="ltr">DP 2.1</span> هي <strong>77.37 Gbps</strong> ويشغل <strong>6 شاشات</strong> معاً.</li>
+        <li><strong>أهمية شريحة <span class="ltr">DAC</span>:</strong> مسؤولة عن تحويل الصورة الرقمية إلى تناظرية، وكلما زاد عدد البتات (16 &larr; 24 &larr; 32 بت) زاد عمق الألوان وجودة الصورة.</li>
+        <li><strong>في المعالجات الحديثة:</strong> تم دمج <span class="ltr">GPU</span> داخل شريحة المعالج نفسه (مثل <span class="ltr">Intel HD Graphics</span>) ويستخدم جزءاً من ذاكرة <span class="ltr">RAM</span> الرئيسية كبديل لذاكرة الكارت المنفصل.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch5">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>ليه بنركب كروت توسعة (Expansion Cards)؟</strong> البوردة فيها إمكانيات أساسية، بس لو عايز تزود كارت شاشة قوي للألعاب والجرافيك، أو كارت صوت احترافي، بتركبه في شقوق التوسعة على البوردة. احفظ ألوانهم في ثانية: <strong>الأبيض (PCI)</strong> لأي كارت عادي، <strong>البني (AGP)</strong> لكارت الشاشة القديم، و<strong>الأزرق/الأسود اللي في آخره قفل بلاستيك (PCIe)</strong> ده أسرع واحد وبيمسك كارت الشاشة الغالي عشان ميتحركش من مكانه!</p>
+      <p><strong>كارت الشاشة بيشتغل إزاي؟</strong> المعالج بيبعت أرقام وصور خام، فتستقبلها <strong>ذاكرة الفيديو (VRAM)</strong>، ويدخل <strong>معالج الرسوميات (GPU)</strong> يحسب الظلال والأبعاد ويطلع صورة رقمية. لو شاشتك قديمة (شاشة صندوق CRT)، شريحة <strong>DAC</strong> بتحول الصورة الرقمية لإشارة تناظرية، ولو شاشتك حديثة LCD/LED بتاخد الإشارة رقمية علطول.</p>
+      <p><strong>منافذ الشاشة الأربعة من الأقدم للأحدث:</strong><br>
+      1️⃣ <strong>VGA (الأزرق أبو 15 إبرة):</strong> قديم وتناظري، بينقل صورة بس.<br>
+      2️⃣ <strong>DVI (الأبيض العريض):</strong> رقمي، بينقل صورة أنقى للشاشات المسطحة.<br>
+      3️⃣ <strong>HDMI:</strong> نجم الجيل! بينقل <strong>صورة وصوت مع بعض</strong> في سلك واحد وبجودة عالية.<br>
+      4️⃣ <strong>DisplayPort (DP):</strong> وحش الشاشات! أسرع من HDMI (بيوصل لـ 77.37 Gbps) ويقدر يشغل <strong>6 شاشات</strong> متوصلين ببعض في نفس الوقت!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل الخامس</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. منفذ توصيل الشاشة الذي طورته جمعية VESA ويستطيع تشغيل حتى 6 شاشات متصلة معاً بسرعة تصل في إصداره 2.1 إلى 77.37 Gbps هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'VGA منفذ تناظري قديم.')">VGA (DB-15)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'HDMI 2.1 سرعته 42 Gbps.')">HDMI 2.1</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! DisplayPort (DP).')">DisplayPort (DP)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. الشريحة الموجودة على بطاقة العرض والمسؤولة عن تحويل الصورة الرقمية إلى إشارات تناظرية لعرضها على الشاشات التناظرية هي:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! المحول الرقمي التناظري DAC.')">DAC (Digital-to-Analog Converter)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'GPU يعالج الرسوميات رقمياً.')">GPU</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'VPU مخصصة لمهام الذكاء الاصطناعي والرؤية.')">VPU</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. أي من فتحات التوسعة التالية تُعد الأحدث والأسرع وتحتوي على قفل تثبيت خلفي وتستخدم غالباً لبطاقات العرض الحديثة؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'ISA منقرضة وبطيئة.')">ISA</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'PCI لونه أبيض وأبطأ.')">PCI</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! PCI Express (PCIe).')">PCI Express (PCIe)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. وحدة معالجة الرؤية (VPU) المخصصة لمهام الذكاء الاصطناعي والتعلم العميق باستخدام نماذج CNN تتميز بـ:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! استهلاك طاقة منخفض جداً دون التأثير على الأداء، وتنتشر في الروبوتات و IoT.')">استهلاك طاقة منخفض للغاية دون التأثير على الأداء</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'لا تعتمد على التبريد الفريوني.')">الحاجة لتبريد بالفريون</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'ليست مخصصة لشاشات CRT.')">تعمل فقط مع شاشات CRT القديمة</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. عند تركيب بطاقة عرض خارجية (Discrete) على اللوحة الرئيسية، أين يجب توصيل كابل الشاشة؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'المنفذ المدمج يتعطل تلقائياً عند تركيب بطاقة خارجية.')">في منفذ VGA المدمج باللوحة الأم</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! يتم توصيله بمنفذ بطاقة العرض الخارجية لأنها تستقل بعملية العرض.')">في منفذ بطاقة العرض الخارجية نفسها</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'منفذ Serial لا ينقل صورة الشاشة.')">في منفذ Serial الخلفي</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل السادس ==================== -->
+  <section class="chapter" id="ch6">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل السادس: القرص الصلب (<span class="ltr">Hard Disk: HDD, SSD, Hybrid</span>)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch6"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب + المحاضرات 11 و 12)</h3>
+      <h4>1. مقارنة شاملة بين أنواع الأقراص الصلبة (الكتاب + المحاضرة 11 + السكشن 9 و 10)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>وجه المقارنة</th><th>القرص المغناطيسي التقليدي <span class="ltr">HDD</span></th><th>قرص الحالة الصلبة <span class="ltr">SSD</span></th><th>القرص الهجين <span class="ltr">Hybrid (SSHD)</span></th></tr></thead>
+          <tbody>
+            <tr><td><strong>مبدأ العمل</strong></td><td>أقراص معدنية دوارة مغطاة بمادة مغناطيسية (<span class="ltr">Thin-film</span>) ورؤوس قراءة/كتابة ميكانيكية.</td><td>أشباه موصلات وذاكرة غير متطايرة <strong><span class="ltr">NAND Flash</span></strong> (بوابة NOT AND) بدون أي أجزاء متحركة.</td><td>يجمع بين أجزاء <span class="ltr">HDD</span> الميكانيكية للتخزين الكبير وذاكرة <span class="ltr">Cache</span> من <span class="ltr">SSD</span> للسرعة.</td></tr>
+            <tr><td><strong>السرعة وزمن الوصول</strong></td><td>أبطأ (حتى 160 MB/s)؛ يوجد تأخير زمني في البحث ودوران القرص.</td><td>فائق السرعة (550 MB/s في SATA، وحتى 5000–7000 MB/s في NVMe)؛ زمن وصول فوري تقريباً.</td><td>وسط (أسرع من HDD وأبطأ من SSD).</td></tr>
+            <tr><td><strong>السعة والتكلفة</strong></td><td>سعة تخزينية كبيرة جداً وسعر أرخص.</td><td>سعة أقل نسبياً وسعر أغلى.</td><td>سعة كبيرة وسعر متوسط.</td></tr>
+            <tr><td><strong>مقاومة الصدمات والعمر</strong></td><td>حساس جداً للصدمات والحركة أثناء التشغيل، <strong>لكنه يعطي إنذاراً قبل التلف ويمكن إصلاحه</strong>.</td><td>مقاوم للصدمات ولا يصدر ضوضاء واستهلاكه للطاقة أقل، <strong>لكنه يتلف فجأة دون إنذار ولا يُصلح</strong>.</td><td>يتأثر بالحركة لوجود أجزاء ميكانيكية.</td></tr>
+            <tr><td><strong>الأشكال (<span class="ltr">Form Factors</span>)</strong></td><td>• <strong>3.5 بوصة:</strong> للمكتبي والخوادم.<br>• <strong>2.5 بوصة:</strong> للمحمول Laptop.<br>• 1.8 / 1.5 بوصة (قديم).</td><td>• <strong>2.5 بوصة SATA</strong><br>• <strong>mSATA</strong> (29.85&times;50.8 مم)<br>• <strong>M.2 (NGFF)</strong>: بعرض ثابت 22 مم وأطوال مختلفة أشهرها <code>2242</code> و<code>2280</code> (وأيضاً 2230, 2260, 22110)<br>• <strong>PCIe AIC</strong> و <strong>U.2</strong>.</td><td>3.5 و 2.5 بوصة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>2. مكونات وتهيئة القرص التقليدي <span class="ltr">HDD</span></h4>
+      <ul>
+        <li><strong>المكونات الستة لـ <span class="ltr">HDD</span>:</strong> (1) <strong>الطبقات الدوارة (<span class="ltr">Platters</span>):</strong> ألومنيوم مخلوط بالزجاج أو السيراميك المصقول مغطى بمادة فيلمية مغناطيسية على الوجهين. (2) <strong>رؤوس القراءة والكتابة (<span class="ltr">Read/Write Heads</span>):</strong> رأس لكل وجه (علوي وسفلي)، تطفو على مسافة <strong>0.07 مم أو أقل</strong> بفعل اندفاع الهواء، وتستقر عند الإيقاف في منطقة محجوزة خالية من البيانات تُسمى <strong><span class="ltr">Land Zone (LZ)</span></strong>. (3) <strong>ذراع مشغل الرؤوس (<span class="ltr">Head Actuator Arm</span>)</strong>. (4) <strong>الغلاف الخارجي (<span class="ltr">HDD Cover / Body</span>):</strong> مصنوع من الألومنيوم حتى لا يتأثر بالمجال المغناطيسي الداخلي، ويحمل بالأسفل اللوحة المنطقية (<span class="ltr">Logic Board</span>). (5) <strong>المحور الدوار (<span class="ltr">Spindle</span>):</strong> يدور بسرعة تصل إلى <strong>7200 RPM</strong> (وحتى 10000–15000 في أقراص الخوادم). (6) <strong>مشغل الرؤوس (<span class="ltr">Head Actuator</span>):</strong> يحركه موتور الملف الصوتي (<span class="ltr">Voice-coil Motor</span>).</li>
+        <li><strong>التهيئة (<span class="ltr">HDD Formatting</span>):</strong>
+          <ul>
+            <li><strong>التهيئة منخفضة المستوى (<span class="ltr">Low-Level Format</span>):</strong> تتم في <strong>المصنع</strong> لتقسيم الطبقات إلى مسارات (<span class="ltr">Tracks</span>) واسطوانات (<span class="ltr">Cylinders</span>) وقطاعات فيزيائية (<span class="ltr">Sectors</span>) حجم كل قطاع <strong>512 بايت</strong>.</li>
+            <li><strong>التهيئة عالية المستوى (<span class="ltr">High-Level Format</span>):</strong> يقوم بها <strong>المستخدم</strong> لإنشاء نظام الملفات (<span class="ltr">FAT, NTFS</span>) وتجميع القطاعات في وحدات منطقية تُسمى <strong>كتل (<span class="ltr">Clusters</span>)</strong>؛ والكتلة هي أصغر وحدة منطقية لتخزين الملفات ولا يمكن لملفين تقاسم كتلة واحدة.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>3. مكونات وأنواع خلايا قرص الحالة الصلبة <span class="ltr">SSD</span></h4>
+      <ul>
+        <li><strong>المكونات:</strong> وحدة تحكم (<span class="ltr">Controller</span>)، ذاكرة تخزين غير متطايرة (<span class="ltr">NAND Flash</span>)، وذاكرة تخزين مؤقت (<span class="ltr">DRAM Cache</span>).</li>
+        <li><strong>أنواع خلايا <span class="ltr">NAND Flash</span>:</strong> (1) <strong><span class="ltr">SLC</span></strong> (بت واحد بالخلية: الأسرع والأعلى موثوقية والأغلى)، (2) <strong><span class="ltr">MLC</span></strong> (2 بت بالخلية)، (3) <strong><span class="ltr">TLC</span></strong> (3 بت بالخلية)، و(4) <strong><span class="ltr">QLC</span></strong> (4 بت بالخلية: الأقل تكلفة والأكبر كثافة).</li>
+      </ul>
+
+      <h4>4. واجهات توصيل القرص الصلب الخمسة</h4>
+      <ol>
+        <li><strong><span class="ltr">PATA (IDE / EIDE)</span>:</strong> ظهرت عام 1986، تنقل البيانات <strong>على التوازي</strong> بسرعة قصوى <strong>133 MB/s</strong> (<span class="ltr">ATA133</span>)، بكابل شريطي عريض (<span class="ltr">Ribbon Cable</span>) ذي 40 سناً (80 سلكاً في Ultra ATA)، وتدعم قناتين باللوحة بكل قناة محركان (بحد أقصى 4 محركات) مع ضبط <strong><span class="ltr">Jumpers</span></strong> (Master / Slave).</li>
+        <li><strong><span class="ltr">SATA (Serial ATA)</span>:</strong> تسلسلية، كابل بيانات نحيف (7 أسلاك) وكابل طاقة (15 سناً)، وتوصل <strong>قرصاً واحداً لكل منفذ</strong>. إصداراتها: <strong>SATA 1</strong> (150 MB/s)، <strong>SATA 2</strong> (300 MB/s)، و<strong>SATA 3</strong> (600 MB/s).</li>
+        <li><strong><span class="ltr">SCSI</span>:</strong> للخوادم ومحطات العمل، تُركب ككارت توسعة، تربط الأجهزة على التوازي بإشغال منخفض للمعالج وسرعة دوران 10000 RPM.</li>
+        <li><strong><span class="ltr">SAS (Serial Attached SCSI)</span>:</strong> ظهرت 2004، تسلسلية من نقطة لنقطة تدعم حتى <strong>128 اتصالاً</strong> وثنائية الاتجاه الكامل (<span class="ltr">Full-duplex</span>) بسرعة دوران 7200–15000 RPM، وإصدار <span class="ltr">SAS-4</span> يصل إلى <strong>22.5 Gbit/s</strong>.</li>
+        <li><strong><span class="ltr">PCIe + NVMe</span>:</strong> الأسرع على الإطلاق؛ تستخدم واجهة <span class="ltr">PCIe</span> مع بروتوكول <strong><span class="ltr">NVMe (Non-Volatile Memory Express)</span></strong> المصمم خصيصاً لذاكرة الفلاش (تصل في <span class="ltr">PCIe 4.0 x4</span> مثل Samsung 980 PRO إلى <strong>7000 MB/s</strong> قراءة و<strong>5000 MB/s</strong> كتابة).</li>
+      </ol>
+
+      <h4>5. مقاييس أداء القرص الصلب <span class="ltr">HDD</span> السبعة (هامة جداً للامتحان)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المقياس</th><th>التعريف ووحدة القياس</th><th>القيمة الأفضل</th></tr></thead>
+          <tbody>
+            <tr><td><strong>السعة <span class="ltr">Capacity</span></strong></td><td>كمية البيانات التي يستوعبها القرص (<span class="ltr">GB / TB</span>).</td><td><strong>الأكبر</strong></td></tr>
+            <tr><td><strong>نوع الواجهة <span class="ltr">Interface Type</span></strong></td><td>تقنية التوصيل باللوحة الأم (<span class="ltr">SATA, PCIe...</span>).</td><td><strong>الأحدث</strong></td></tr>
+            <tr><td><strong>سرعة الدوران <span class="ltr">Spindle Speed</span></strong></td><td>عدد دورات الطبقات في الدقيقة (<span class="ltr">RPM</span>).</td><td><strong>الأكبر</strong></td></tr>
+            <tr><td><strong>الذاكرة الوسيطة <span class="ltr">Buffer / Cache</span></strong></td><td>ذاكرة مؤقتة تستلم البيانات من الرؤوس (<span class="ltr">MB</span>).</td><td><strong>الأكبر</strong></td></tr>
+            <tr><td><strong>متوسط زمن البحث <span class="ltr">Average Seek Time</span></strong></td><td>الزمن اللازم لتحريك الرأس قطرياً إلى المسار المطلوب (<span class="ltr">msec</span>).</td><td><strong>الأقل</strong></td></tr>
+            <tr><td><strong>متوسط زمن الانتظار <span class="ltr">Average Latency</span></strong></td><td>الزمن اللازم لدوران الطبقات لوضع القطاع المطلوب أسفل الرأس (<span class="ltr">msec</span>).</td><td><strong>الأقل</strong></td></tr>
+            <tr><td><strong>معدل النقل الخارجي الأقصى</strong></td><td>كمية البيانات المنقولة بين الكاش ومنفذ اللوحة (<span class="ltr">Mbits/sec</span> أو <span class="ltr">MB/s</span>).</td><td><strong>الأكبر</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a href="#simp-ch6" class="jump-simp" onclick="jumpToSimp('simp-ch6')">افهم الفصل السادس بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (توصيل الهاردات وترتيب منافذ SATA - السكشن 9 و 10)</h3>
+      <ul>
+        <li><strong>ترتيب توصيل منافذ <span class="ltr">SATA</span> على اللوحة الأم (السكشن 9):</strong> تحتوي اللوحة عادةً على 4 منافذ مرقمة من <code>SATA 0</code> إلى <code>SATA 3</code>؛ يُفضل دائماً توصيل الهارد الأساسي الذي عليه <strong>نظام التشغيل (النسخة) في المنفذ رقم 0 (<span class="ltr">SATA 0</span>)</strong>، وتوصيل هاردات الداتا الإضافية أو مشغل الأقراص في المنافذ <code>1, 2, 3</code>.</li>
+        <li><strong>تثبيت الهارد الميكانيكي <span class="ltr">HDD</span> داخل الكيسة (السكشن 10):</strong> يجب تثبيت الهارد الجديد بإحكام تام بالمسامير داخل المجرى المخصص له (<span class="ltr">Drive Bay</span>)؛ لأن أي حركة أو اهتزاز صغير أثناء دوران الأسطوانة بسرعة 7200 لفة/دقيقة يجعل رأس القراءة يلامس الطبقات ويتلف الهارد بسرعة.</li>
+        <li><strong>تركيب قرص <span class="ltr">M.2 SSD</span>:</strong> يُدخل بزاوية مائلة (~30 درجة) في مقبس <span class="ltr">M.2</span> على اللوحة الأم دون أسلاك، ثم يُضغط لأسفل برفق ويُثبت بمسمار صغير في نهايته.</li>
+      </ul>
+      <a href="#simp-ch6" class="jump-simp" onclick="jumpToSimp('simp-ch6')">افهم الهاردات بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>الفرق بين <span class="ltr">Seek Time</span> و <span class="ltr">Latency</span>:</strong> <span class="ltr">Seek Time</span> يخص حركة <strong>ذراع الرأس</strong> للوصول للمسار (Track)، أما <span class="ltr">Latency</span> فيخص <strong>دوران الأسطوانة</strong> حتى يأتي القطاع (Sector) تحت الرأس؛ وكلاهما كلما كان <strong>أقل</strong> كان القرص أسرع.</li>
+        <li><strong>معنى أرقام <span class="ltr">M.2</span> (مثل 2280 و 2242):</strong> أول رقمين (<code>22</code>) هما العرض الثابت بالمليمتر، وآخر رقمين أو ثلاثة (<code>80</code> أو <code>42</code>) هما الطول بالمليمتر.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch6">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>إيه الفرق بين HDD و SSD و Hybrid؟</strong><br>
+      - <strong>HDD (الهارد العادي):</strong> عامل زي "أسطوانة الجرامافون"؛ جواه أطباق بتلف بسرعة 7200 لفة في الدقيقة، وإبرة بتتحرك تقرأ وتكتب بالمغناطيس (وعند الإيقاف الإبرة بتركن في حتة فاضية اسمها <strong>Land Zone</strong> عشان متجرحش الداتا). ميزته إنه رخيص ومساحته كبيرة ولو باظ بيتصلح وبيديك إنذار (تكتكة أو بطء) قبل ما يموت، بس عيبه إنه بطيء ولو اتخبط وهو شغال بيتلف فوراً.<br>
+      - <strong>SSD (هارد الحالة الصلبة):</strong> عامل زي "فلاشة عملاقة"؛ شرائح إلكترونية (NAND Flash) مفيش جواه أي حاجة بتلف! عشان كده صاروخ في السرعة (بيفتح الويندوز في ثواني)، ومش بيتأثر بالخبط، بس غالي ولو باظ بيموت فجأة من غير إنذار.<br>
+      - <strong>الهجين (Hybrid):</strong> حل وسط! هارد HDD كبير ومعاه حتة SSD صغيرة (Cache) تحفظ الحاجات اللي بتفتحها كتير فتديك سرعة كويسة بسعر معقول.</p>
+      <p><strong>الفورمات نوعين:</strong> <strong>Low-level</strong> ده بيتعمل في المصنع يقسم الأسطوانة لدوائر (Tracks) وحتت صغيرة اسمها <strong>Sectors</strong> (كل حتة 512 بايت). و<strong>High-level</strong> ده الفورمات اللي إنت بتعمله بالويندوز (NTFS أو FAT) عشان يجمع القطاعات دي في مجموعات اسمها <strong>Clusters</strong>.</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل السادس</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. المنطقة المحجوزة على طبقات القرص الصلب HDD التي تستقر عليها رؤوس القراءة والكتابة عند توقف القرص عن الدوران لحماية البيانات تُسمى:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! منطقة الهبوط Land Zone (LZ).')">Land Zone (LZ)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Cluster هي أصغر وحدة منطقية لتخزين الملفات.')">Cluster</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Spindle هو المحور الدوار.')">Spindle</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. في مقاييس أداء القرص الصلب HDD، أي من المقاييس التالية يُعد الأفضل عندما تكون قيمته هي الأقل؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'سرعة الدوران RPM كلما زادت كانت أفضل.')">Spindle Speed (RPM)</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! متوسط زمن البحث (Average Seek Time) ومتوسط زمن الانتظار (Average Latency) كلما قلا كان القرص أسرع.')">Average Seek Time و Average Latency</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'الذاكرة الوسيطة Cache كلما كبرت كانت أفضل.')">Buffer Memory (Cache)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. يشير الرقم (2280) في مواصفات أقراص M.2 NVMe SSD إلى أن أبعاد البطاقة هي:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! العرض ثابت 22 مم والطول 80 مم.')">عرض 22 مم وطول 80 مم</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'ليس سعة تخزينية.')">سعة 2280 جيجابايت</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'ليست سرعة نقل.')">سرعة 2280 ميجابايت/ثانية</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. سرعة نقل البيانات في الإصدار الثالث من واجهة SATA (SATA 3) تبلغ:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, '150 MB/s تخص SATA 1.')">150 MB/s</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '300 MB/s تخص SATA 2.')">300 MB/s</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! SATA 3 سرعته 600 MB/s (6 Gbit/s).')">600 MB/s</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. أي نوع من خلايا ذاكرة NAND Flash في أقراص SSD يتميز بأعلى سرعة وموثوقية (Reliability) وأعلى سعر؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! Single-Level Cells (SLC) تخزن بت واحداً في كل خلية.')">SLC (Single-Level Cells)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'QLC هي الأقل تكلفة والأكبر كثافة.')">QLC (Quad-Level Cells)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'TLC تخزن 3 بت في الخلية.')">TLC (Triple-Level Cells)</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الفصل السابع ==================== -->
+  <section class="chapter" id="ch7">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الفصل السابع: تشغيل الجهاز: نظام <span class="ltr">BIOS</span> ومراحل بدء تشغيل <span class="ltr">Windows 7</span></h2>
+      <label class="progress-check"><input type="checkbox" data-ch="ch7"> أتممت مذاكرة الفصل</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📘 الجانب النظري (الكتاب - الفصل السابع)</h3>
+      <h4>1. وظائف ومهام نظام <span class="ltr">BIOS (Basic Input Output System)</span></h4>
+      <p>مجموعة من البرامج الفرعية (<span class="ltr">Routines</span>) المحفوظة على شريحة ذاكرة <span class="ltr">ROM</span> غير متطايرة على اللوحة الرئيسية، ويعمل كواجهة وسيطة (<span class="ltr">Interface</span>) بين المكونات المادية ونظام التشغيل. وتتلخص مهامه في:</p>
+      <ol>
+        <li><strong>الاختبار الذاتي عند التشغيل (<span class="ltr">POST - Power-On Self-Test</span>):</strong> فحص أجزاء ومكونات الحاسب والتأكد من صلاحيتها للعمل قبل تحميل نظام التشغيل.</li>
+        <li><strong>توصيف وإعداد المكونات المادية:</strong> عبر برنامج الإعداد <strong><span class="ltr">Setup Program</span></strong> لضبط الوقت والتاريخ وكلمات المرور ومواصفات القطع.</li>
+        <li><strong>بدء تشغيل المكونات المادية الأساسية</strong> وتوفير مكتبة الوظائف القياسية (<span class="ltr">BIOS Calls / Interrupts</span>) ليتخاطب نظام التشغيل مع العتاد.</li>
+        <li><strong>بدء عملية الاستنهاض (<span class="ltr">Booting</span>):</strong> تحميل ملفات نظام التشغيل من القرص إلى الذاكرة العشوائية <span class="ltr">RAM</span> بواسطة برنامج <strong><span class="ltr">Bootstrap Loader</span></strong>.</li>
+      </ol>
+
+      <h4>2. ذاكرة <span class="ltr">CMOS</span> وبرنامج الإعداد <span class="ltr">Setup</span></h4>
+      <ul>
+        <li><strong>ذاكرة <span class="ltr">CMOS</span>:</strong> شريحة قابلة للتغيير تخزن حتى <strong>64 كيلوبايت</strong> من إعدادات العتاد والمستخدم (أنواع الأقراص، نمط المعالج، حجم RAM، الوقت والتاريخ، تسلسل الإقلاع <span class="ltr">Boot Sequence</span>، وكلمات المرور <span class="ltr">Passwords</span>).</li>
+        <li><strong>بطارية <span class="ltr">CMOS</span>:</strong> تمد الشريحة بالتيار المستمر أثناء فصل الكهرباء؛ وعند ضعفها أو تلفها تعود الإعدادات للوضع الافتراضي للمصنع (<span class="ltr">Defaults</span>)، ويظهر ذلك في تأخر الوقت والتاريخ أو عدم التعرف على بعض القطع.</li>
+        <li><strong>برنامج الإعداد <span class="ltr">BIOS / CMOS Setup Program</span>:</strong> برنامج مستقل مدمج داخل شريحة <span class="ltr">BIOS ROM</span> (لا يحتاج قرص تخزين)، ويُدخل إليه أثناء شاشة البداية بالضغط على المفتاح الموضح على الشاشة مثل <span class="ltr">Del</span> أو <span class="ltr">F2</span> أو <span class="ltr">F10</span> حسب الشركة المصنعة.</li>
+      </ul>
+
+      <h4>3. رسائل وأخطاء <span class="ltr">BIOS</span></h4>
+      <ul>
+        <li><strong>الشفرات الصوتية (<span class="ltr">BIOS Beep Codes</span>):</strong> تصدر من سماعة اللوحة الداخلية <strong>قبل</strong> تشغيل بطاقة العرض (الشاشة)، وتختلف حسب الشركة المصنعة (<span class="ltr">AMI, Award, Phoenix</span>)، وتدل في الغالب على مشكلات في <strong>الذاكرة RAM أو بطاقة العرض Display Card</strong>.</li>
+        <li><strong>الرسائل النصية (<span class="ltr">BIOS Text Error Messages</span>):</strong> تظهر على الشاشة <strong>بعد</strong> نجاح فحص وتشغيل بطاقة العرض، ومن أشهرها:
+          <ul>
+            <li><code>CMOS battery failed</code> (تلف أو ضعف بطارية CMOS).</li>
+            <li><code>CMOS checksum error - Defaults loaded</code> (خلل في بيانات CMOS واستعادة الإعدادات الافتراضية).</li>
+            <li><code>No boot device was found</code> (عدم العثور على وسيط إقلاع).</li>
+            <li><code>Operating system not found</code> (عدم وجود نظام تشغيل على القرص).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>4. مراحل بدء تشغيل نظام <span class="ltr">Windows 7</span> الستة</h4>
+      <div class="diagram-box">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="200" height="65" rx="10" fill="#1d4ed8"/>
+          <text x="120" y="42" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">1. مرحلة الفحص الذاتي POST</text>
+          <text x="120" y="62" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" text-anchor="middle">BIOS Hardware Check</text>
+
+          <rect x="250" y="15" width="200" height="65" rx="10" fill="#2563eb"/>
+          <text x="350" y="42" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">2. التشغيل الأولي Initial Startup</text>
+          <text x="350" y="62" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" text-anchor="middle">MBR &rarr; Boot Code &rarr; Bootmgr</text>
+
+          <rect x="480" y="15" width="200" height="65" rx="10" fill="#0d9488"/>
+          <text x="580" y="42" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">3. مدير الإقلاع Boot Manager</text>
+          <text x="580" y="62" fill="#ccfbf1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Winresume.exe / BCD (F8)</text>
+
+          <rect x="480" y="135" width="200" height="65" rx="10" fill="#0f766e"/>
+          <text x="580" y="162" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">4. مُحمّل الإقلاع Boot Loader</text>
+          <text x="580" y="182" fill="#ccfbf1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Winload.exe</text>
+
+          <rect x="250" y="135" width="200" height="65" rx="10" fill="#7c3aed"/>
+          <text x="350" y="162" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">5. تحميل النواة Kernel Loading</text>
+          <text x="350" y="182" fill="#ede9fe" font-family="JetBrains Mono" font-size="10" text-anchor="middle">ntoskrnl.exe &amp; Drivers</text>
+
+          <rect x="20" y="135" width="200" height="65" rx="10" fill="#15803d"/>
+          <text x="120" y="162" fill="#fff" font-family="Cairo" font-weight="bold" font-size="13" text-anchor="middle">6. تسجيل الدخول Logon Phase</text>
+          <text x="120" y="182" fill="#dcfce7" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Windows Welcome Screen</text>
+
+          <path d="M220 47 L250 47 M450 47 L480 47 M580 80 L580 135 M480 167 L450 167 M250 167 L220 167" stroke="#f59e0b" stroke-width="3" fill="none"/>
+        </svg>
+        <div class="diagram-caption">التسلسل الكامل لمراحل إقلاع Windows 7 الستة والملفات المسؤولة عن كل مرحلة</div>
+      </div>
+
+      <ol>
+        <li><strong>مرحلة الفحص الذاتي (<span class="ltr">Power-On Self-Test - POST</span>):</strong> فحص العتاد بواسطة BIOS.</li>
+        <li><strong>مرحلة التشغيل الأولي (<span class="ltr">Initial Startup Phase</span>):</strong> تحميل سجل الإقلاع الرئيسي <strong><span class="ltr">MBR (Master Boot Record)</span></strong> من القرص الصلب إلى RAM وتفعيل شفرة التمهيد <span class="ltr">Master Boot Code</span> للبحث عن القسم النشط (<span class="ltr">Active Partition</span>) وقراءة نظام الملفات للعثور على مدير الإقلاع <span class="ltr">Bootmgr</span> في الدليل الجذري.</li>
+        <li><strong>مرحلة مدير إقلاع ويندوز (<span class="ltr">Windows Boot Manager - Bootmgr</span>):</strong> يفحص وجود حالة إسبات (<span class="ltr">Hibernation</span>)؛ فإن وجدها يحمّل ملف <strong><code>WINRESUME.EXE</code></strong> لاستعادة الجلسة السابقة. وإلا يقرأ قاعدة بيانات <strong><code>BCD</code></strong> لعرض قائمة الأنظمة (<span class="ltr">Boot Menu</span>)، وهنا يمكن الضغط على <strong><code>F8</code></strong> لعرض خيارات الإقلاع المتقدمة (<span class="ltr">Advanced Boot Options</span> مثل Safe Mode). ثم يحول المعالج لوضع 64-بت ويشغل مُحمّل الإقلاع.</li>
+        <li><strong>مرحلة مُحمّل إقلاع ويندوز (<span class="ltr">Windows Boot Loader - Winload.exe</span>):</strong> إذا فُقدت معلومات قطاع التمهيد أو القسم النشط تظهر رسائل خطأ مثل: <code>Invalid partition table</code> أو <code>Missing operating system</code> أو <code>Error loading operating system</code>.</li>
+        <li><strong>مرحلة تحميل نواة النظام (<span class="ltr">Kernel Loading Phase</span>):</strong> تحميل ملفات نواة النظام الأساسية والمشغلات.</li>
+        <li><strong>مرحلة تسجيل الدخول (<span class="ltr">Logon Phase</span>):</strong> ظهور شاشة الترحيب وتسجيل الدخول للمستخدم.</li>
+      </ol>
+      <a href="#simp-ch7" class="jump-simp" onclick="jumpToSimp('simp-ch7')">افهم الفصل السابع بالعامية ومن تحت الصفر ↓</a>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ الجانب العملي (تسلسل الإقلاع واختبار التشغيل - السكشن 9)</h3>
+      <ul>
+        <li><strong>تسلسل أوامر التشغيل عند الضغط على زر <span class="ltr">Power</span> (السكشن 9):</strong> يصل التيار من <span class="ltr">Power Supply</span> &larr; يستيقظ المعالج <span class="ltr">CPU</span> ويقرأ تعليمات <span class="ltr">BIOS</span> &larr; يطلب المعالج ملفات نظام التشغيل من الهارد <span class="ltr">Hard Disk</span> ويأمره بتحميلها إلى الذاكرة العشوائية <span class="ltr">RAM</span>. وإذا أزلنا الهارد أو لم يجد نظام تشغيل عليه، يبحث الجهاز تلقائياً عن وسيط إقلاع بديل مثل الفلاشة (<span class="ltr">USB Flash</span>) أو الأسطوانة (<span class="ltr">CD/DVD</span>) حسب ترتيب <span class="ltr">Boot Sequence</span> في الـ BIOS.</li>
+      </ul>
+      <a href="#simp-ch7" class="jump-simp" onclick="jumpToSimp('simp-ch7')">افهم رحلة الإقلاع بالعامية ↓</a>
+    </div>
+
+    <div class="block block-notes">
+      <h3>⚠️ ملاحظات وتنبيهات مهمة للامتحان</h3>
+      <ul>
+        <li><strong>قاعدة ذهبية في تشخيص أخطاء BIOS:</strong> أي صوت صفارات (<span class="ltr">Beep Codes</span>) يصدر <strong>قبل</strong> عمل بطاقة العرض (الشاشة سوداء)، بينما الرسائل النصية (<span class="ltr">Text Messages</span>) تظهر <strong>بعد</strong> نجاح فحص وتشغيل بطاقة العرض.</li>
+        <li><strong>احفظ أسماء ملفات الإقلاع في Windows 7:</strong> مدير الإقلاع = <code>Bootmgr</code> | استئناف الإسبات = <code>WINRESUME.EXE</code> | مُحمّل الإقلاع = <code>Winload.exe</code> | مفتاح القائمة المتقدمة = <code>F8</code>.</li>
+      </ul>
+    </div>
+
+    <div class="block block-simplified" id="simp-ch7">
+      <h3>💡 الشرح المبسط بالعامية المصرية (من تحت الصفر)</h3>
+      <p><strong>حدوتة صحيان الكمبيوتر من أول ما تدوس زرار الباور:</strong><br>
+      1️⃣ أول ما تدوس زرار الباور، الكهرباء بتدخل للبوردة، فيصحى الـ <strong>BIOS</strong> ويعمل طابور تفتيش الصباح (<strong>POST</strong>) يطمن على المعالج والرامات وكارت الشاشة. لو لقى الرامات مهزوزة أو كارت الشاشة فيه مشكلة (قبل ما الشاشة تنور)، يزعق ويطلع <strong>صفارات (Beep Codes)</strong>. لو كارت الشاشة سليم ونور الشاشة، يكتبلك المشكلة كـ <strong>رسالة نصية</strong>.<br>
+      2️⃣ بعدها الـ BIOS يبص في نوتة الـ <strong>CMOS</strong> عشان يعرف يروح فين الأول (الهارد ولا الفلاشة؟ - <strong>Boot Sequence</strong>).<br>
+      3️⃣ يروح لأول حتة في الهارد اسمها <strong>MBR</strong>، ومنها ينده على مدير الإقلاع <strong>Bootmgr</strong>.<br>
+      4️⃣ المدير <strong>Bootmgr</strong> يسأل: "هو المستخدم كان عامل إسبات (Hibernate)؟" لو آه، يشغل ملف <strong>WINRESUME.EXE</strong> ويرجعلك شغلك المفتوح فوراً. لو لأ، يفتحلك قائمة الأنظمة (<strong>BCD</strong>) — ولو دوست هنا <strong>F8</strong> يدخلك على Safe Mode — وبعدين يسلم الراية للمُحمّل <strong>Winload.exe</strong> اللي بيحمل قلب الويندوز (<strong>Kernel</strong>) لحد ما تظهرلك شاشة الباسورد (<strong>Logon</strong>)!</p>
+    </div>
+
+    <div class="block block-quiz">
+      <h3>📝 بنك أسئلة الفصل السابع</h3>
+      <div class="quiz-item">
+        <p class="quiz-q">1. متى تصدر الشفرات الصوتية للأخطاء (BIOS Beep Codes) أثناء عملية بدء التشغيل؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! تصدر قبل تشغيل بطاقة العرض Display Adapter، بينما تظهر الرسائل النصية بعد تشغيلها.')">قبل تشغيل وفحص بطاقة العرض (Display Adapter)</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'بعد تشغيل بطاقة العرض تظهر الرسائل النصية.')">بعد تحميل سطح مكتب ويندوز</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'تحدث في بداية مرحلة POST قبل Bootmgr.')">بعد تشغيل ملف Winload.exe</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">2. الملف المسؤول عن استعادة نظام Windows 7 من حالة الإسبات (Hibernation) عند بدء التشغيل هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Winload.exe يحمّل النظام في الإقلاع العادي.')">Winload.exe</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'ممتاز! ملف WINRESUME.EXE.')">WINRESUME.EXE</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Bootmgr هو مدير الإقلاع الرئيسي.')">Bootmgr</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">3. المفتاح المستخدم لإظهار قائمة خيارات الإقلاع المتقدمة (Advanced Boot Options) في نظام Windows 7 هو:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'Del للدخول إلى BIOS Setup.')">Del</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! الضغط على F8 يعرض قائمة Advanced Boot Options.')">F8</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'F1 للمساعدة.')">F1</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">4. السعة التخزينية القياسية لشريحة ذاكرة CMOS التي تحفظ إعدادات النظام والوقت والتاريخ تصل إلى:</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, true, 'صحيح! 64 كيلوبايت.')">64 كيلوبايت</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '64 جيجابايت سعة كبيرة جداً لـ RAM أو SSD.')">64 جيجابايت</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, '512 بايت هو حجم القطاع Sector في الهارد.')">512 بايت</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+      <div class="quiz-item">
+        <p class="quiz-q">5. أي من الرسائل النصية التالية تظهر عند فقدان معلومات قطاع التمهيد أو عدم وجود قسم نشط (Active Partition) على القرص الصلب؟</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkAns(this, false, 'هذه تخص بطارية CMOS.')">CMOS battery failed</button>
+          <button class="quiz-opt" onclick="checkAns(this, true, 'أحسنت! Invalid partition table أو Missing operating system.')">Invalid partition table / Missing operating system</button>
+          <button class="quiz-opt" onclick="checkAns(this, false, 'هذه تخص لوحة المفاتيح.')">Keyboard Error</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== تطبيقات عملية ومختبر تفاعلي ==================== -->
+  <section class="chapter" id="practical-apps">
+    <div class="chapter-header">
+      <h2 class="chapter-title">تطبيقات عملية مستقلة والمختبر التفاعلي (السكاشن + القياسات)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="prac"> أتممت مراجعة العملي</label>
+    </div>
+
+    <div class="block block-practical">
+      <h3>🛠️ أولاً: جدول قياسات أسلاك مزود الطاقة (<span class="ltr">Power Supply</span>) بالأفوميتر (السكشن 3)</h3>
+      <ul>
+        <li><strong>طريقة تشغيل الباور سبلاي خارج الجهاز للاختبار:</strong> يتم توصيل <strong>السلك الأخضر (<span class="ltr">PS_ON</span>)</strong> بأي <strong>سلك أسود (<span class="ltr">Ground / COM</span>)</strong> باستخدام سلك توصيل صغير، فتعمل مروحة الباور سبلاي فوراً.</li>
+        <li><strong>طريقة القياس بالأفوميتر (<span class="ltr">Digital Multimeter</span>):</strong> يُضبط المؤشر على قياس الجهد المستمر (<span class="ltr">DC Volt</span>)، ويُوضع الطرف <strong>الأسود</strong> للأفوميتر في أي سلك <strong>أسود</strong> بالباور، والطرف <strong>الأحمر</strong> على السلك المراد قياس جهده:</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>لون السلك</th><th>الجهد القياسي (<span class="ltr">Volt</span>)</th><th>الوظيفة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الأصفر (<span class="ltr">Yellow</span>)</strong></td><td class="ltr">+12 V</td><td>تغذية المواتير (الهارد، المراوح) والمعالج.</td></tr>
+            <tr><td><strong>الأحمر (<span class="ltr">Red</span>)</strong></td><td class="ltr">+5 V</td><td>تغذية الدوائر الإلكترونية والمنطقية.</td></tr>
+            <tr><td><strong>البرتقالي (<span class="ltr">Orange</span>)</strong></td><td class="ltr">+3.3 V</td><td>تغذية الشرائح الحديثة والرامات.</td></tr>
+            <tr><td><strong>الأزرق (<span class="ltr">Blue</span>)</strong></td><td class="ltr">-12 V</td><td>دوائر المنافذ التسلسلية القديمة.</td></tr>
+            <tr><td><strong>الأبيض (<span class="ltr">White</span>)</strong></td><td class="ltr">-5 V</td><td>تغذية بطاقات ISA القديمة.</td></tr>
+            <tr><td><strong>البنفسجي (<span class="ltr">Purple</span>)</strong></td><td class="ltr">+5 VSB</td><td>جهد الاستعداد الدائم (Standby) لتشغيل اللوحة عند الضغط على زر الباور.</td></tr>
+            <tr><td><strong>الرمادي (<span class="ltr">Gray</span>)</strong></td><td class="ltr">+5 V (Power Good)</td><td>إشارة استقرار الجهد لبدء عمل المعالج.</td></tr>
+            <tr><td><strong>الأخضر (<span class="ltr">Green</span>)</strong></td><td class="ltr">PS_ON</td><td>سلك التشغيل (يُوصل بالأسود لاختبار الباور سبلاي).</td></tr>
+            <tr><td><strong>الأسود (<span class="ltr">Black</span>)</strong></td><td class="ltr">0 V (Ground)</td><td>الطرف الأرضي المشترك.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🧪 ثانياً: المختبر التفاعلي (فاحص الباور سبلاي + حاسبة الذاكرة RAM)</h3>
+      <div class="lab-grid">
+        <div class="lab-card">
+          <h4>🔌 محاكي قياس أسلاك الباور سبلاي بالأفوميتر</h4>
+          <p style="font-size:0.9rem; color:var(--text-muted)">اضغط على لون السلك لمعرفة قراءة الأفوميتر الصحيحة:</p>
+          <div class="wire-btns">
+            <button class="wire-btn" style="background:#facc15;color:#000" onclick="testWire('الأصفر (Yellow)','+12 V — لتغذية المعالج والمراوح وموتور الهارد')">أصفر</button>
+            <button class="wire-btn" style="background:#ef4444;color:#fff" onclick="testWire('الأحمر (Red)','+5 V — لتغذية الدوائر المنطقية')">أحمر</button>
+            <button class="wire-btn" style="background:#f97316;color:#fff" onclick="testWire('البرتقالي (Orange)','+3.3 V — لتغذية الرامات والشرائح')">برتقالي</button>
+            <button class="wire-btn" style="background:#2563eb;color:#fff" onclick="testWire('الأزرق (Blue)','-12 V — دوائر المنافذ القديمة')">أزرق</button>
+            <button class="wire-btn" style="background:#9333ea;color:#fff" onclick="testWire('البنفسجي (Purple)','+5 VSB — جهد الاستعداد (Standby)')">بنفسجي</button>
+            <button class="wire-btn" style="background:#16a34a;color:#fff" onclick="testWire('الأخضر (Green)','PS_ON — يُوصل بالأسود لتشغيل الباور سبلاي خارج الكيسة')">أخضر</button>
+            <button class="wire-btn" style="background:#0f172a;color:#fff" onclick="testWire('الأسود (Black)','0 V — الطرف الأرضي (Ground / COM)')">أسود</button>
+          </div>
+          <div id="wireResult" style="padding:0.75rem;border-radius:10px;background:var(--primary-light);font-weight:800;font-size:0.92rem;">اختر سلكاً لعرض القراءة...</div>
+        </div>
+
+        <div class="lab-card">
+          <h4>🧮 حاسبة عرض النطاق الترددي للذاكرة (<span class="ltr">RAM Bandwidth</span>)</h4>
+          <p style="font-size:0.9rem; color:var(--text-muted)">أدخل معدل البيانات (<span class="ltr">MT/s</span>) مثل 1600 أو 3200:</p>
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+            <input type="number" id="ramInput" class="search-input" value="1600" min="100" step="100">
+            <button class="btn active" onclick="calcRam()">احسب</button>
+          </div>
+          <div id="ramResult" style="padding:0.75rem;border-radius:10px;background:var(--accent-light);font-weight:800;font-size:0.92rem;">النتيجة: 12800 MB/s (الاسم التجاري: PC-12800 | التردد الأصلي: 800 MHz)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الملاحق التقنية ==================== -->
+  <section class="chapter" id="appendices">
+    <div class="chapter-header">
+      <h2 class="chapter-title">الملاحق التقنية الثلاثة (من الكتاب المقرر)</h2>
+      <label class="progress-check"><input type="checkbox" data-ch="app"> أتممت مراجعة الملاحق</label>
+    </div>
+
+    <div class="block block-theory">
+      <h3>📎 ملحق (1): مثال مواصفات لوحة رئيسية (<span class="ltr">GIGABYTE GA-790XT-USB3</span>)</h3>
+      <ul>
+        <li><strong>المعالج المدعوم:</strong> مقبس <span class="ltr">Socket AM3</span> (معالجات <span class="ltr">Phenom II / Athlon II / Sempron 100</span>)، وناقل <span class="ltr">FSB 2600MHz Hyper Transport (5200 MT/s)</span>.</li>
+        <li><strong>طقم الشرائح:</strong> الجسر الشمالي <span class="ltr">AMD 790X</span>، والجسر الجنوبي <span class="ltr">AMD SB750</span>.</li>
+        <li><strong>الذاكرة:</strong> 4 فتحات &times; 240 سن (<span class="ltr">DDR3 1866(OC)/1333/1066</span>) بحد أقصى <strong>16GB</strong> وتقنية <span class="ltr">Dual Channel</span>.</li>
+        <li><strong>فتحات التوسعة والتخزين:</strong> فتحتان <span class="ltr">PCIe 2.0 x16</span> (الأولى x16 والثانية x8، وعند تركيب كارتين يعملان معاً بسرعة x8)، فتحتان <span class="ltr">PCIe x1</span>، و3 فتحات <span class="ltr">PCI</span>. التخزين: منفذ <span class="ltr">PATA ATA133</span> (يدعم جهازين)، و6 منافذ <span class="ltr">SATA 3Gb/s</span> تدعم <span class="ltr">RAID 0/1/5/10/JBOD</span>.</li>
+        <li><strong>المدمجات وعامل الشكل:</strong> بدون كارت شاشة مدمج (<span class="ltr">Onboard Video: None</span>)، صوت <span class="ltr">Realtek ALC889</span> (8 قنوات)، شبكة <span class="ltr">Realtek 8111DL (10/100/1000Mbps)</span>، عامل الشكل <strong><span class="ltr">ATX</span></strong> (أبعاد <code>12.0" &times; 9.6"</code>)، موصل طاقة <strong>24 Pin</strong>، وتقنية <strong><span class="ltr">DualBIOS</span></strong>.</li>
+      </ul>
+
+      <h3>📎 ملحق (2): مقارنة مواصفات معالجين (من الكتاب)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المواصفة</th><th><span class="ltr">Intel Core i3-4100U</span></th><th><span class="ltr">AMD A8-4500M</span></th></tr></thead>
+          <tbody>
+            <tr><td><strong>الاسم الكودي <span class="ltr">Codename</span></strong></td><td class="ltr">Haswell</td><td class="ltr">Trinity</td></tr>
+            <tr><td><strong>التردد <span class="ltr">Clock Rate</span></strong></td><td class="ltr">1800 MHz</td><td class="ltr">1900 - 2800 MHz</td></tr>
+            <tr><td><strong>ذاكرة المخبأ <span class="ltr">Cache</span></strong></td><td>L1: 128KB | L2: 512KB | L3: 3072KB</td><td>L2: 4096 KB</td></tr>
+            <tr><td><strong>الأنوية / المسارات</strong></td><td>2 نواة / 4 مسارات (HyperThreading)</td><td>4 أنوية / 4 مسارات</td></tr>
+            <tr><td><strong>استهلاك الطاقة <span class="ltr">TDP</span></strong></td><td>15 Watt</td><td>35 Watt</td></tr>
+            <tr><td><strong>دقة التصنيع <span class="ltr">Tech</span></strong></td><td>22 nm (أقصى حرارة 100°C)</td><td>32 nm (1303 مليون ترانزستور، مساحة Die 246 mm²)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📎 ملحق (3): جدول دقات الوضوح القياسية للشاشات (<span class="ltr">Display Resolutions</span>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاختصار <span class="ltr">Code</span></th><th>الوصف <span class="ltr">Description</span></th><th>الدقة بالبكسل <span class="ltr">Resolution</span></th></tr></thead>
+          <tbody>
+            <tr><td class="ltr">CGA / EGA (Legacy)</td><td>Color / Enhanced Graphics Adapter</td><td class="ltr">320&times;200 / 640&times;350</td></tr>
+            <tr><td class="ltr">VGA / SVGA</td><td>Video / Super Video Graphics Array</td><td class="ltr">640&times;480 / 800&times;600</td></tr>
+            <tr><td class="ltr">HDTV 720p / XGA / WXGA</td><td>High-Definition TV / Extended Graphics Array</td><td class="ltr">1280&times;720 / 1024&times;768 / 1366&times;768</td></tr>
+            <tr><td class="ltr">SXGA / SXGA+</td><td>Super Extended Graphics Array (+)</td><td class="ltr">1280&times;1024 / 1400&times;1050</td></tr>
+            <tr><td class="ltr">WSXGA / WSXGA+</td><td>Wide Super Extended Graphics Array (+)</td><td class="ltr">1600&times;1024 / 1680&times;1050</td></tr>
+            <tr><td class="ltr">HDTV 1080p / UXGA / WUXGA</td><td>Full HD / Ultra Extended Graphics Array</td><td class="ltr">1920&times;1080 / 1600&times;1200 / 1920&times;1200</td></tr>
+            <tr><td class="ltr">QXGA / QSXGA / WQSXGA</td><td>Quad / Quad Super Extended Graphics Array</td><td class="ltr">2048&times;1536 / 2560&times;2048 / 3200&times;2048</td></tr>
+            <tr><td class="ltr">QUXGA / WQUXGA</td><td>Quad Ultra Extended Graphics Array</td><td class="ltr">3200&times;2400 / 3840&times;2400</td></tr>
+            <tr><td class="ltr">HSXGA / WHSXGA</td><td>Hex Super Extended Graphics Array</td><td class="ltr">5120&times;4096 / 6400&times;4096</td></tr>
+            <tr><td class="ltr">HUXGA / WHUXGA</td><td>Hex Ultra Extended Graphics Array</td><td class="ltr">6400&times;4800 / 7680&times;4800</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating Navigation Buttons -->
+<div class="fab-group">
+  <button class="fab" onclick="toggleDrawer()">📑 فهرس الفصول</button>
+  <button class="fab" style="background:#0f766e" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ للأعلى</button>
+</div>
+
+<!-- Side Drawer -->
+<div class="drawer" id="navDrawer" onclick="if(event.target===this) toggleDrawer()">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">فهرس المرجع الشامل</h3>
+      <button class="btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <div class="drawer-links" onclick="toggleDrawer()">
+      <a href="#ch1">الفصل 1: ماهية الصيانة وأنواعها وأدواتها</a>
+      <a href="#ch2">الفصل 2: المكونات المادية واللوحة الرئيسية</a>
+      <a href="#ch3">الفصل 3: وحدة المعالجة المركزية CPU</a>
+      <a href="#ch4">الفصل 4: الذاكرة الرئيسية RAM</a>
+      <a href="#ch5">الفصل 5: بطاقات التوسعة وبطاقة العرض</a>
+      <a href="#ch6">الفصل 6: القرص الصلب HDD &amp; SSD</a>
+      <a href="#ch7">الفصل 7: نظام BIOS وتشغيل Windows 7</a>
+      <a href="#practical-apps">تطبيقات عملية مستقلة والمختبر التفاعلي</a>
+      <a href="#appendices">الملاحق التقنية الثلاثة</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme Toggle
+  function toggleTheme() {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('maint_theme', isDark ? 'light' : 'dark');
+  }
+  if (localStorage.getItem('maint_theme') === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+  }
+
+  // Drawer Toggle
+  function toggleDrawer() {
+    document.getElementById('navDrawer').classList.toggle('open');
+  }
+
+  // Smooth Jump + Highlight to Simplified Section
+  function jumpToSimp(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('highlight-flash');
+    void el.offsetWidth;
+    el.classList.add('highlight-flash');
+  }
+
+  // Filter Blocks
+  function filterBlocks(type, btn) {
+    document.querySelectorAll('.filter-row .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.block').forEach(block => {
+      if (type === 'all') {
+        block.style.display = 'block';
+      } else {
+        block.style.display = block.classList.contains(type) ? 'block' : 'none';
+      }
+    });
+  }
+
+  // Live Search
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('section.chapter').forEach(sec => {
+      const text = sec.innerText.toLowerCase();
+      sec.style.display = (!q || text.includes(q)) ? 'block' : 'none';
+    });
+  });
+
+  // Quiz Scoring
+  let score = 0;
+  const totalQ = document.querySelectorAll('.quiz-item').length;
+  document.getElementById('scoreDisplay').innerText = `درجة الاختبار: 0 / ${totalQ}`;
+
+  function checkAns(btn, isCorrect, expText) {
+    const item = btn.closest('.quiz-item');
+    if (item.dataset.answered) return;
+    item.dataset.answered = 'true';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => o.disabled = true);
+    if (isCorrect) {
+      btn.classList.add('correct');
+      score++;
+      document.getElementById('scoreDisplay').innerText = `درجة الاختبار: ${score} / ${totalQ}`;
+    } else {
+      btn.classList.add('wrong');
+    }
+    const exp = item.querySelector('.quiz-exp');
+    exp.innerText = (isCorrect ? '✅ ' : '❌ ') + expText;
+    exp.style.display = 'block';
+  }
+
+  // Progress Checkboxes
+  document.querySelectorAll('.progress-check input').forEach(cb => {
+    const key = 'maint_prog_' + cb.dataset.ch;
+    cb.checked = localStorage.getItem(key) === '1';
+    cb.addEventListener('change', () => {
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+    });
+  });
+
+  // Lab: Power Supply Wire Tester
+  function testWire(name, info) {
+    document.getElementById('wireResult').innerText = `سلك ${name}: ${info}`;
+  }
+
+  // Lab: RAM Calculator
+  function calcRam() {
+    const rate = parseFloat(document.getElementById('ramInput').value) || 0;
+    const bw = rate * 8;
+    const freq = rate / 2;
+    document.getElementById('ramResult').innerText =
+      `النتيجة: ${bw} MB/s (الاسم التجاري: PC-${bw} | التردد الأصلي: ${freq} MHz)`;
+  }
+</script>
+</body>
+</html>
